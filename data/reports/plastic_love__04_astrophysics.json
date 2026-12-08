@@ -1,0 +1,1701 @@
+{
+  "schema_version": "2.0.0",
+  "pair_id": "plastic_love__04_astrophysics",
+  "metadata": {
+    "original": {
+      "path": "./data/audio/01_Mariya_Takeuchi_Plastic_Love_Original.mp3",
+      "title": "01_Mariya_Takeuchi_Plastic_Love_Original",
+      "artist": "Unknown",
+      "year": null,
+      "subgenre_tag": null,
+      "duration_sec": 308.6,
+      "sample_rate": 44100,
+      "sha256": "dbab2b654d6037c4"
+    },
+    "remediation": {
+      "path": "./data/audio/04_Astrophysics_Plastic_Love.mp3",
+      "title": "04_Astrophysics_Plastic_Love",
+      "artist": "Unknown",
+      "year": null,
+      "subgenre_tag": null,
+      "duration_sec": 390.8,
+      "sample_rate": 44100,
+      "sha256": "074b8d1cd8615314"
+    }
+  },
+  "global_transformations": {
+    "tempo_original_bpm": 103.36,
+    "tempo_remediation_bpm": 117.45,
+    "tempo_ratio": 0.8525,
+    "slowdown_percent": -14.75,
+    "pitch_shift_semitones": -0.014,
+    "pitch_shift_cents": -1.4,
+    "expected_varispeed_cents": -276.3,
+    "varispeed_coupled": false,
+    "key_original": "G major",
+    "key_remediation": "A minor",
+    "used_stems": true
+  },
+  "sample_alignment": {
+    "method_primary": "cqt_cens_subsequence_dtw",
+    "mean_alignment_confidence": 0.941,
+    "original_coverage_ratio": 0.529,
+    "remediation_matched_ratio": 1.0,
+    "segments": [
+      {
+        "segment_id": 1,
+        "vap_start_sec": 0.0,
+        "vap_end_sec": 10.03,
+        "orig_start_sec": 246.69,
+        "orig_end_sec": 251.33,
+        "local_tempo_ratio": 0.62,
+        "confidence": 0.93,
+        "is_loop_instance": false,
+        "loop_group_id": null,
+        "label": "Flujo lineal"
+      },
+      {
+        "segment_id": 2,
+        "vap_start_sec": 5.02,
+        "vap_end_sec": 15.05,
+        "orig_start_sec": 146.1,
+        "orig_end_sec": 152.42,
+        "local_tempo_ratio": 0.89,
+        "confidence": 0.948,
+        "is_loop_instance": true,
+        "loop_group_id": "L1",
+        "label": "Bucle L1: Orig 2:26–2:31 (×2)"
+      },
+      {
+        "segment_id": 3,
+        "vap_start_sec": 10.03,
+        "vap_end_sec": 25.08,
+        "orig_start_sec": 21.27,
+        "orig_end_sec": 28.14,
+        "local_tempo_ratio": 0.58,
+        "confidence": 0.924,
+        "is_loop_instance": true,
+        "loop_group_id": "L2",
+        "label": "Bucle L2: Orig 0:24–0:28 (×5)"
+      },
+      {
+        "segment_id": 4,
+        "vap_start_sec": 20.06,
+        "vap_end_sec": 30.09,
+        "orig_start_sec": 142.85,
+        "orig_end_sec": 150.56,
+        "local_tempo_ratio": 0.825,
+        "confidence": 0.929,
+        "is_loop_instance": true,
+        "loop_group_id": "L1",
+        "label": "Bucle L1: Orig 2:26–2:31 (×2)"
+      },
+      {
+        "segment_id": 5,
+        "vap_start_sec": 25.08,
+        "vap_end_sec": 35.11,
+        "orig_start_sec": 251.24,
+        "orig_end_sec": 257.83,
+        "local_tempo_ratio": 0.844,
+        "confidence": 0.954,
+        "is_loop_instance": true,
+        "loop_group_id": "L3",
+        "label": "Bucle L3: Orig 4:12–4:18 (×5)"
+      },
+      {
+        "segment_id": 6,
+        "vap_start_sec": 30.09,
+        "vap_end_sec": 45.14,
+        "orig_start_sec": 23.96,
+        "orig_end_sec": 39.47,
+        "local_tempo_ratio": 1.089,
+        "confidence": 0.958,
+        "is_loop_instance": true,
+        "loop_group_id": "L2",
+        "label": "Bucle L2: Orig 0:24–0:28 (×5)"
+      },
+      {
+        "segment_id": 7,
+        "vap_start_sec": 40.12,
+        "vap_end_sec": 50.16,
+        "orig_start_sec": 25.54,
+        "orig_end_sec": 35.85,
+        "local_tempo_ratio": 1.184,
+        "confidence": 0.964,
+        "is_loop_instance": true,
+        "loop_group_id": "L4",
+        "label": "Bucle L4: Orig 0:29–0:36 (×2)"
+      },
+      {
+        "segment_id": 8,
+        "vap_start_sec": 45.14,
+        "vap_end_sec": 55.17,
+        "orig_start_sec": 261.18,
+        "orig_end_sec": 271.67,
+        "local_tempo_ratio": 1.12,
+        "confidence": 0.966,
+        "is_loop_instance": true,
+        "loop_group_id": "L5",
+        "label": "Bucle L5: Orig 4:25–4:32 (×4)"
+      },
+      {
+        "segment_id": 9,
+        "vap_start_sec": 50.16,
+        "vap_end_sec": 60.19,
+        "orig_start_sec": 248.55,
+        "orig_end_sec": 258.67,
+        "local_tempo_ratio": 1.278,
+        "confidence": 0.968,
+        "is_loop_instance": true,
+        "loop_group_id": "L3",
+        "label": "Bucle L3: Orig 4:12–4:18 (×5)"
+      },
+      {
+        "segment_id": 10,
+        "vap_start_sec": 55.17,
+        "vap_end_sec": 65.2,
+        "orig_start_sec": 262.94,
+        "orig_end_sec": 273.81,
+        "local_tempo_ratio": 1.048,
+        "confidence": 0.964,
+        "is_loop_instance": true,
+        "loop_group_id": "L5",
+        "label": "Bucle L5: Orig 4:25–4:32 (×4)"
+      },
+      {
+        "segment_id": 11,
+        "vap_start_sec": 60.19,
+        "vap_end_sec": 70.22,
+        "orig_start_sec": 28.7,
+        "orig_end_sec": 39.47,
+        "local_tempo_ratio": 1.148,
+        "confidence": 0.964,
+        "is_loop_instance": true,
+        "loop_group_id": "L4",
+        "label": "Bucle L4: Orig 0:29–0:36 (×2)"
+      },
+      {
+        "segment_id": 12,
+        "vap_start_sec": 65.2,
+        "vap_end_sec": 75.23,
+        "orig_start_sec": 265.36,
+        "orig_end_sec": 275.95,
+        "local_tempo_ratio": 1.179,
+        "confidence": 0.957,
+        "is_loop_instance": true,
+        "loop_group_id": "L5",
+        "label": "Bucle L5: Orig 4:25–4:32 (×4)"
+      },
+      {
+        "segment_id": 13,
+        "vap_start_sec": 70.22,
+        "vap_end_sec": 80.25,
+        "orig_start_sec": 261.18,
+        "orig_end_sec": 271.67,
+        "local_tempo_ratio": 1.051,
+        "confidence": 0.964,
+        "is_loop_instance": true,
+        "loop_group_id": "L5",
+        "label": "Bucle L5: Orig 4:25–4:32 (×4)"
+      },
+      {
+        "segment_id": 14,
+        "vap_start_sec": 75.23,
+        "vap_end_sec": 85.26,
+        "orig_start_sec": 249.1,
+        "orig_end_sec": 258.58,
+        "local_tempo_ratio": 1.306,
+        "confidence": 0.963,
+        "is_loop_instance": true,
+        "loop_group_id": "L3",
+        "label": "Bucle L3: Orig 4:12–4:18 (×5)"
+      },
+      {
+        "segment_id": 15,
+        "vap_start_sec": 80.25,
+        "vap_end_sec": 90.28,
+        "orig_start_sec": 23.03,
+        "orig_end_sec": 34.09,
+        "local_tempo_ratio": 1.076,
+        "confidence": 0.964,
+        "is_loop_instance": true,
+        "loop_group_id": "L2",
+        "label": "Bucle L2: Orig 0:24–0:28 (×5)"
+      },
+      {
+        "segment_id": 16,
+        "vap_start_sec": 85.26,
+        "vap_end_sec": 95.29,
+        "orig_start_sec": 268.61,
+        "orig_end_sec": 279.01,
+        "local_tempo_ratio": 1.038,
+        "confidence": 0.965,
+        "is_loop_instance": false,
+        "loop_group_id": null,
+        "label": "Flujo lineal"
+      },
+      {
+        "segment_id": 17,
+        "vap_start_sec": 90.28,
+        "vap_end_sec": 100.31,
+        "orig_start_sec": 218.36,
+        "orig_end_sec": 227.18,
+        "local_tempo_ratio": 1.079,
+        "confidence": 0.96,
+        "is_loop_instance": true,
+        "loop_group_id": "L6",
+        "label": "Bucle L6: Orig 3:41–3:45 (×4)"
+      },
+      {
+        "segment_id": 18,
+        "vap_start_sec": 95.29,
+        "vap_end_sec": 105.33,
+        "orig_start_sec": 60.93,
+        "orig_end_sec": 67.43,
+        "local_tempo_ratio": 0.853,
+        "confidence": 0.929,
+        "is_loop_instance": false,
+        "loop_group_id": null,
+        "label": "Flujo lineal"
+      },
+      {
+        "segment_id": 19,
+        "vap_start_sec": 100.31,
+        "vap_end_sec": 110.34,
+        "orig_start_sec": 102.82,
+        "orig_end_sec": 112.29,
+        "local_tempo_ratio": 1.3,
+        "confidence": 0.959,
+        "is_loop_instance": true,
+        "loop_group_id": "L7",
+        "label": "Bucle L7: Orig 1:47–1:52 (×2)"
+      },
+      {
+        "segment_id": 20,
+        "vap_start_sec": 105.33,
+        "vap_end_sec": 115.36,
+        "orig_start_sec": 46.9,
+        "orig_end_sec": 52.76,
+        "local_tempo_ratio": 0.562,
+        "confidence": 0.953,
+        "is_loop_instance": true,
+        "loop_group_id": "L8",
+        "label": "Bucle L8: Orig 0:49–0:53 (×2)"
+      },
+      {
+        "segment_id": 21,
+        "vap_start_sec": 110.34,
+        "vap_end_sec": 125.39,
+        "orig_start_sec": 21.27,
+        "orig_end_sec": 35.94,
+        "local_tempo_ratio": 1.079,
+        "confidence": 0.957,
+        "is_loop_instance": true,
+        "loop_group_id": "L2",
+        "label": "Bucle L2: Orig 0:24–0:28 (×5)"
+      },
+      {
+        "segment_id": 22,
+        "vap_start_sec": 120.37,
+        "vap_end_sec": 130.4,
+        "orig_start_sec": 21.73,
+        "orig_end_sec": 31.86,
+        "local_tempo_ratio": 1.095,
+        "confidence": 0.961,
+        "is_loop_instance": true,
+        "loop_group_id": "L2",
+        "label": "Bucle L2: Orig 0:24–0:28 (×5)"
+      },
+      {
+        "segment_id": 23,
+        "vap_start_sec": 125.39,
+        "vap_end_sec": 135.42,
+        "orig_start_sec": 220.87,
+        "orig_end_sec": 227.18,
+        "local_tempo_ratio": 0.87,
+        "confidence": 0.93,
+        "is_loop_instance": true,
+        "loop_group_id": "L6",
+        "label": "Bucle L6: Orig 3:41–3:45 (×4)"
+      },
+      {
+        "segment_id": 24,
+        "vap_start_sec": 130.4,
+        "vap_end_sec": 140.43,
+        "orig_start_sec": 98.17,
+        "orig_end_sec": 105.98,
+        "local_tempo_ratio": 0.833,
+        "confidence": 0.929,
+        "is_loop_instance": true,
+        "loop_group_id": "L9",
+        "label": "Bucle L9: Orig 1:39–1:45 (×3)"
+      },
+      {
+        "segment_id": 25,
+        "vap_start_sec": 135.42,
+        "vap_end_sec": 145.45,
+        "orig_start_sec": 107.37,
+        "orig_end_sec": 114.8,
+        "local_tempo_ratio": 0.915,
+        "confidence": 0.96,
+        "is_loop_instance": true,
+        "loop_group_id": "L7",
+        "label": "Bucle L7: Orig 1:47–1:52 (×2)"
+      },
+      {
+        "segment_id": 26,
+        "vap_start_sec": 140.43,
+        "vap_end_sec": 160.5,
+        "orig_start_sec": 167.09,
+        "orig_end_sec": 186.22,
+        "local_tempo_ratio": 1.047,
+        "confidence": 0.936,
+        "is_loop_instance": true,
+        "loop_group_id": "L10",
+        "label": "Bucle L10: Orig 3:03–3:06 (×6)"
+      },
+      {
+        "segment_id": 27,
+        "vap_start_sec": 155.48,
+        "vap_end_sec": 175.54,
+        "orig_start_sec": 126.32,
+        "orig_end_sec": 147.21,
+        "local_tempo_ratio": 1.145,
+        "confidence": 0.945,
+        "is_loop_instance": true,
+        "loop_group_id": "L11",
+        "label": "Bucle L11: Orig 2:10–2:12 (×11)"
+      },
+      {
+        "segment_id": 28,
+        "vap_start_sec": 170.53,
+        "vap_end_sec": 180.56,
+        "orig_start_sec": 197.65,
+        "orig_end_sec": 205.17,
+        "local_tempo_ratio": 0.84,
+        "confidence": 0.918,
+        "is_loop_instance": true,
+        "loop_group_id": "L12",
+        "label": "Bucle L12: Orig 3:18–3:23 (×2)"
+      },
+      {
+        "segment_id": 29,
+        "vap_start_sec": 175.54,
+        "vap_end_sec": 185.57,
+        "orig_start_sec": 95.85,
+        "orig_end_sec": 105.23,
+        "local_tempo_ratio": 1.068,
+        "confidence": 0.933,
+        "is_loop_instance": true,
+        "loop_group_id": "L9",
+        "label": "Bucle L9: Orig 1:39–1:45 (×3)"
+      },
+      {
+        "segment_id": 30,
+        "vap_start_sec": 180.56,
+        "vap_end_sec": 190.59,
+        "orig_start_sec": 48.58,
+        "orig_end_sec": 53.87,
+        "local_tempo_ratio": 0.61,
+        "confidence": 0.936,
+        "is_loop_instance": true,
+        "loop_group_id": "L8",
+        "label": "Bucle L8: Orig 0:49–0:53 (×2)"
+      },
+      {
+        "segment_id": 31,
+        "vap_start_sec": 185.57,
+        "vap_end_sec": 195.6,
+        "orig_start_sec": 107.65,
+        "orig_end_sec": 117.12,
+        "local_tempo_ratio": 1.183,
+        "confidence": 0.954,
+        "is_loop_instance": false,
+        "loop_group_id": null,
+        "label": "Flujo lineal"
+      },
+      {
+        "segment_id": 32,
+        "vap_start_sec": 190.59,
+        "vap_end_sec": 210.65,
+        "orig_start_sec": 167.93,
+        "orig_end_sec": 188.45,
+        "local_tempo_ratio": 1.099,
+        "confidence": 0.951,
+        "is_loop_instance": true,
+        "loop_group_id": "L10",
+        "label": "Bucle L10: Orig 3:03–3:06 (×6)"
+      },
+      {
+        "segment_id": 33,
+        "vap_start_sec": 205.64,
+        "vap_end_sec": 215.67,
+        "orig_start_sec": 128.82,
+        "orig_end_sec": 137.83,
+        "local_tempo_ratio": 1.051,
+        "confidence": 0.935,
+        "is_loop_instance": true,
+        "loop_group_id": "L11",
+        "label": "Bucle L11: Orig 2:10–2:12 (×11)"
+      },
+      {
+        "segment_id": 34,
+        "vap_start_sec": 210.65,
+        "vap_end_sec": 225.7,
+        "orig_start_sec": 189.75,
+        "orig_end_sec": 202.94,
+        "local_tempo_ratio": 1.136,
+        "confidence": 0.923,
+        "is_loop_instance": true,
+        "loop_group_id": "L12",
+        "label": "Bucle L12: Orig 3:18–3:23 (×2)"
+      },
+      {
+        "segment_id": 35,
+        "vap_start_sec": 220.68,
+        "vap_end_sec": 230.71,
+        "orig_start_sec": 249.75,
+        "orig_end_sec": 258.48,
+        "local_tempo_ratio": 0.775,
+        "confidence": 0.947,
+        "is_loop_instance": true,
+        "loop_group_id": "L3",
+        "label": "Bucle L3: Orig 4:12–4:18 (×5)"
+      },
+      {
+        "segment_id": 36,
+        "vap_start_sec": 225.7,
+        "vap_end_sec": 235.73,
+        "orig_start_sec": 216.97,
+        "orig_end_sec": 224.77,
+        "local_tempo_ratio": 1.08,
+        "confidence": 0.945,
+        "is_loop_instance": true,
+        "loop_group_id": "L6",
+        "label": "Bucle L6: Orig 3:41–3:45 (×4)"
+      },
+      {
+        "segment_id": 37,
+        "vap_start_sec": 230.71,
+        "vap_end_sec": 240.74,
+        "orig_start_sec": 251.89,
+        "orig_end_sec": 259.78,
+        "local_tempo_ratio": 0.852,
+        "confidence": 0.938,
+        "is_loop_instance": true,
+        "loop_group_id": "L3",
+        "label": "Bucle L3: Orig 4:12–4:18 (×5)"
+      },
+      {
+        "segment_id": 38,
+        "vap_start_sec": 235.73,
+        "vap_end_sec": 245.76,
+        "orig_start_sec": 218.27,
+        "orig_end_sec": 227.0,
+        "local_tempo_ratio": 1.118,
+        "confidence": 0.941,
+        "is_loop_instance": true,
+        "loop_group_id": "L6",
+        "label": "Bucle L6: Orig 3:41–3:45 (×4)"
+      },
+      {
+        "segment_id": 39,
+        "vap_start_sec": 240.74,
+        "vap_end_sec": 250.78,
+        "orig_start_sec": 98.82,
+        "orig_end_sec": 105.23,
+        "local_tempo_ratio": 0.867,
+        "confidence": 0.921,
+        "is_loop_instance": true,
+        "loop_group_id": "L9",
+        "label": "Bucle L9: Orig 1:39–1:45 (×3)"
+      },
+      {
+        "segment_id": 40,
+        "vap_start_sec": 245.76,
+        "vap_end_sec": 255.79,
+        "orig_start_sec": 204.06,
+        "orig_end_sec": 209.44,
+        "local_tempo_ratio": 0.68,
+        "confidence": 0.93,
+        "is_loop_instance": false,
+        "loop_group_id": null,
+        "label": "Flujo lineal"
+      },
+      {
+        "segment_id": 41,
+        "vap_start_sec": 250.78,
+        "vap_end_sec": 260.81,
+        "orig_start_sec": 166.72,
+        "orig_end_sec": 170.06,
+        "local_tempo_ratio": 0.42,
+        "confidence": 0.922,
+        "is_loop_instance": false,
+        "loop_group_id": null,
+        "label": "Flujo lineal"
+      },
+      {
+        "segment_id": 42,
+        "vap_start_sec": 260.81,
+        "vap_end_sec": 275.85,
+        "orig_start_sec": 179.72,
+        "orig_end_sec": 188.82,
+        "local_tempo_ratio": 0.637,
+        "confidence": 0.93,
+        "is_loop_instance": true,
+        "loop_group_id": "L10",
+        "label": "Bucle L10: Orig 3:03–3:06 (×6)"
+      },
+      {
+        "segment_id": 43,
+        "vap_start_sec": 270.84,
+        "vap_end_sec": 285.88,
+        "orig_start_sec": 128.08,
+        "orig_end_sec": 136.16,
+        "local_tempo_ratio": 0.578,
+        "confidence": 0.947,
+        "is_loop_instance": true,
+        "loop_group_id": "L11",
+        "label": "Bucle L11: Orig 2:10–2:12 (×11)"
+      },
+      {
+        "segment_id": 44,
+        "vap_start_sec": 280.87,
+        "vap_end_sec": 295.92,
+        "orig_start_sec": 128.55,
+        "orig_end_sec": 137.93,
+        "local_tempo_ratio": 0.706,
+        "confidence": 0.958,
+        "is_loop_instance": true,
+        "loop_group_id": "L11",
+        "label": "Bucle L11: Orig 2:10–2:12 (×11)"
+      },
+      {
+        "segment_id": 45,
+        "vap_start_sec": 290.9,
+        "vap_end_sec": 305.95,
+        "orig_start_sec": 128.92,
+        "orig_end_sec": 139.04,
+        "local_tempo_ratio": 0.672,
+        "confidence": 0.956,
+        "is_loop_instance": true,
+        "loop_group_id": "L11",
+        "label": "Bucle L11: Orig 2:10–2:12 (×11)"
+      },
+      {
+        "segment_id": 46,
+        "vap_start_sec": 300.93,
+        "vap_end_sec": 310.96,
+        "orig_start_sec": 130.31,
+        "orig_end_sec": 134.77,
+        "local_tempo_ratio": 0.544,
+        "confidence": 0.961,
+        "is_loop_instance": true,
+        "loop_group_id": "L11",
+        "label": "Bucle L11: Orig 2:10–2:12 (×11)"
+      },
+      {
+        "segment_id": 47,
+        "vap_start_sec": 305.95,
+        "vap_end_sec": 315.98,
+        "orig_start_sec": 128.55,
+        "orig_end_sec": 133.56,
+        "local_tempo_ratio": 0.57,
+        "confidence": 0.946,
+        "is_loop_instance": true,
+        "loop_group_id": "L11",
+        "label": "Bucle L11: Orig 2:10–2:12 (×11)"
+      },
+      {
+        "segment_id": 48,
+        "vap_start_sec": 310.96,
+        "vap_end_sec": 320.99,
+        "orig_start_sec": 185.2,
+        "orig_end_sec": 191.89,
+        "local_tempo_ratio": 0.769,
+        "confidence": 0.935,
+        "is_loop_instance": true,
+        "loop_group_id": "L13",
+        "label": "Bucle L13: Orig 3:06–3:09 (×5)"
+      },
+      {
+        "segment_id": 49,
+        "vap_start_sec": 315.98,
+        "vap_end_sec": 326.01,
+        "orig_start_sec": 128.82,
+        "orig_end_sec": 133.84,
+        "local_tempo_ratio": 0.556,
+        "confidence": 0.923,
+        "is_loop_instance": true,
+        "loop_group_id": "L11",
+        "label": "Bucle L11: Orig 2:10–2:12 (×11)"
+      },
+      {
+        "segment_id": 50,
+        "vap_start_sec": 320.99,
+        "vap_end_sec": 331.02,
+        "orig_start_sec": 126.04,
+        "orig_end_sec": 132.35,
+        "local_tempo_ratio": 0.718,
+        "confidence": 0.924,
+        "is_loop_instance": true,
+        "loop_group_id": "L11",
+        "label": "Bucle L11: Orig 2:10–2:12 (×11)"
+      },
+      {
+        "segment_id": 51,
+        "vap_start_sec": 326.01,
+        "vap_end_sec": 336.04,
+        "orig_start_sec": 184.65,
+        "orig_end_sec": 189.01,
+        "local_tempo_ratio": 0.543,
+        "confidence": 0.926,
+        "is_loop_instance": true,
+        "loop_group_id": "L13",
+        "label": "Bucle L13: Orig 3:06–3:09 (×5)"
+      },
+      {
+        "segment_id": 52,
+        "vap_start_sec": 331.02,
+        "vap_end_sec": 341.05,
+        "orig_start_sec": 128.55,
+        "orig_end_sec": 133.56,
+        "local_tempo_ratio": 0.556,
+        "confidence": 0.933,
+        "is_loop_instance": true,
+        "loop_group_id": "L11",
+        "label": "Bucle L11: Orig 2:10–2:12 (×11)"
+      },
+      {
+        "segment_id": 53,
+        "vap_start_sec": 336.04,
+        "vap_end_sec": 346.07,
+        "orig_start_sec": 185.57,
+        "orig_end_sec": 191.52,
+        "local_tempo_ratio": 0.792,
+        "confidence": 0.923,
+        "is_loop_instance": true,
+        "loop_group_id": "L13",
+        "label": "Bucle L13: Orig 3:06–3:09 (×5)"
+      },
+      {
+        "segment_id": 54,
+        "vap_start_sec": 341.05,
+        "vap_end_sec": 351.09,
+        "orig_start_sec": 128.82,
+        "orig_end_sec": 134.68,
+        "local_tempo_ratio": 0.537,
+        "confidence": 0.926,
+        "is_loop_instance": true,
+        "loop_group_id": "L11",
+        "label": "Bucle L11: Orig 2:10–2:12 (×11)"
+      },
+      {
+        "segment_id": 55,
+        "vap_start_sec": 346.07,
+        "vap_end_sec": 361.12,
+        "orig_start_sec": 180.28,
+        "orig_end_sec": 190.31,
+        "local_tempo_ratio": 0.708,
+        "confidence": 0.925,
+        "is_loop_instance": true,
+        "loop_group_id": "L10",
+        "label": "Bucle L10: Orig 3:03–3:06 (×6)"
+      },
+      {
+        "segment_id": 56,
+        "vap_start_sec": 356.1,
+        "vap_end_sec": 371.15,
+        "orig_start_sec": 182.79,
+        "orig_end_sec": 191.89,
+        "local_tempo_ratio": 0.69,
+        "confidence": 0.923,
+        "is_loop_instance": true,
+        "loop_group_id": "L13",
+        "label": "Bucle L13: Orig 3:06–3:09 (×5)"
+      },
+      {
+        "segment_id": 57,
+        "vap_start_sec": 366.13,
+        "vap_end_sec": 376.16,
+        "orig_start_sec": 183.07,
+        "orig_end_sec": 188.82,
+        "local_tempo_ratio": 0.512,
+        "confidence": 0.93,
+        "is_loop_instance": true,
+        "loop_group_id": "L13",
+        "label": "Bucle L13: Orig 3:06–3:09 (×5)"
+      },
+      {
+        "segment_id": 58,
+        "vap_start_sec": 371.15,
+        "vap_end_sec": 386.19,
+        "orig_start_sec": 180.28,
+        "orig_end_sec": 190.22,
+        "local_tempo_ratio": 0.682,
+        "confidence": 0.893,
+        "is_loop_instance": true,
+        "loop_group_id": "L10",
+        "label": "Bucle L10: Orig 3:03–3:06 (×6)"
+      },
+      {
+        "segment_id": 59,
+        "vap_start_sec": 380.81,
+        "vap_end_sec": 390.84,
+        "orig_start_sec": 182.79,
+        "orig_end_sec": 187.8,
+        "local_tempo_ratio": 0.506,
+        "confidence": 0.864,
+        "is_loop_instance": true,
+        "loop_group_id": "L10",
+        "label": "Bucle L10: Orig 3:03–3:06 (×6)"
+      }
+    ],
+    "abrupt_cuts": [
+      {
+        "vap_time_sec": 5.02,
+        "orig_jump_from_sec": 251.33,
+        "orig_jump_to_sec": 146.1,
+        "jump_delta_sec": -105.23,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 10.03,
+        "orig_jump_from_sec": 152.42,
+        "orig_jump_to_sec": 21.27,
+        "jump_delta_sec": -131.15,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 20.06,
+        "orig_jump_from_sec": 28.14,
+        "orig_jump_to_sec": 142.85,
+        "jump_delta_sec": 114.71,
+        "deviation_type": "skip_forward"
+      },
+      {
+        "vap_time_sec": 25.08,
+        "orig_jump_from_sec": 150.56,
+        "orig_jump_to_sec": 251.24,
+        "jump_delta_sec": 100.68,
+        "deviation_type": "skip_forward"
+      },
+      {
+        "vap_time_sec": 30.09,
+        "orig_jump_from_sec": 257.83,
+        "orig_jump_to_sec": 23.96,
+        "jump_delta_sec": -233.87,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 40.12,
+        "orig_jump_from_sec": 39.47,
+        "orig_jump_to_sec": 25.54,
+        "jump_delta_sec": -13.93,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 45.14,
+        "orig_jump_from_sec": 35.85,
+        "orig_jump_to_sec": 261.18,
+        "jump_delta_sec": 225.33,
+        "deviation_type": "skip_forward"
+      },
+      {
+        "vap_time_sec": 50.16,
+        "orig_jump_from_sec": 271.67,
+        "orig_jump_to_sec": 248.55,
+        "jump_delta_sec": -23.12,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 55.17,
+        "orig_jump_from_sec": 258.67,
+        "orig_jump_to_sec": 262.94,
+        "jump_delta_sec": 4.27,
+        "deviation_type": "skip_forward"
+      },
+      {
+        "vap_time_sec": 60.19,
+        "orig_jump_from_sec": 273.81,
+        "orig_jump_to_sec": 28.7,
+        "jump_delta_sec": -245.11,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 65.2,
+        "orig_jump_from_sec": 39.47,
+        "orig_jump_to_sec": 265.36,
+        "jump_delta_sec": 225.89,
+        "deviation_type": "skip_forward"
+      },
+      {
+        "vap_time_sec": 70.22,
+        "orig_jump_from_sec": 275.95,
+        "orig_jump_to_sec": 261.18,
+        "jump_delta_sec": -14.77,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 75.23,
+        "orig_jump_from_sec": 271.67,
+        "orig_jump_to_sec": 249.1,
+        "jump_delta_sec": -22.57,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 80.25,
+        "orig_jump_from_sec": 258.58,
+        "orig_jump_to_sec": 23.03,
+        "jump_delta_sec": -235.55,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 85.26,
+        "orig_jump_from_sec": 34.09,
+        "orig_jump_to_sec": 268.61,
+        "jump_delta_sec": 234.52,
+        "deviation_type": "skip_forward"
+      },
+      {
+        "vap_time_sec": 90.28,
+        "orig_jump_from_sec": 279.01,
+        "orig_jump_to_sec": 218.36,
+        "jump_delta_sec": -60.65,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 95.29,
+        "orig_jump_from_sec": 227.18,
+        "orig_jump_to_sec": 60.93,
+        "jump_delta_sec": -166.25,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 100.31,
+        "orig_jump_from_sec": 67.43,
+        "orig_jump_to_sec": 102.82,
+        "jump_delta_sec": 35.39,
+        "deviation_type": "skip_forward"
+      },
+      {
+        "vap_time_sec": 105.33,
+        "orig_jump_from_sec": 112.29,
+        "orig_jump_to_sec": 46.9,
+        "jump_delta_sec": -65.39,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 110.34,
+        "orig_jump_from_sec": 52.76,
+        "orig_jump_to_sec": 21.27,
+        "jump_delta_sec": -31.49,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 120.37,
+        "orig_jump_from_sec": 35.94,
+        "orig_jump_to_sec": 21.73,
+        "jump_delta_sec": -14.21,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 125.39,
+        "orig_jump_from_sec": 31.86,
+        "orig_jump_to_sec": 220.87,
+        "jump_delta_sec": 189.01,
+        "deviation_type": "skip_forward"
+      },
+      {
+        "vap_time_sec": 130.4,
+        "orig_jump_from_sec": 227.18,
+        "orig_jump_to_sec": 98.17,
+        "jump_delta_sec": -129.01,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 140.43,
+        "orig_jump_from_sec": 114.8,
+        "orig_jump_to_sec": 167.09,
+        "jump_delta_sec": 52.29,
+        "deviation_type": "skip_forward"
+      },
+      {
+        "vap_time_sec": 155.48,
+        "orig_jump_from_sec": 186.22,
+        "orig_jump_to_sec": 126.32,
+        "jump_delta_sec": -59.9,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 170.53,
+        "orig_jump_from_sec": 147.21,
+        "orig_jump_to_sec": 197.65,
+        "jump_delta_sec": 50.44,
+        "deviation_type": "skip_forward"
+      },
+      {
+        "vap_time_sec": 175.54,
+        "orig_jump_from_sec": 205.17,
+        "orig_jump_to_sec": 95.85,
+        "jump_delta_sec": -109.32,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 180.56,
+        "orig_jump_from_sec": 105.23,
+        "orig_jump_to_sec": 48.58,
+        "jump_delta_sec": -56.65,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 185.57,
+        "orig_jump_from_sec": 53.87,
+        "orig_jump_to_sec": 107.65,
+        "jump_delta_sec": 53.78,
+        "deviation_type": "skip_forward"
+      },
+      {
+        "vap_time_sec": 190.59,
+        "orig_jump_from_sec": 117.12,
+        "orig_jump_to_sec": 167.93,
+        "jump_delta_sec": 50.81,
+        "deviation_type": "skip_forward"
+      },
+      {
+        "vap_time_sec": 205.64,
+        "orig_jump_from_sec": 188.45,
+        "orig_jump_to_sec": 128.82,
+        "jump_delta_sec": -59.63,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 210.65,
+        "orig_jump_from_sec": 137.83,
+        "orig_jump_to_sec": 189.75,
+        "jump_delta_sec": 51.92,
+        "deviation_type": "skip_forward"
+      },
+      {
+        "vap_time_sec": 220.68,
+        "orig_jump_from_sec": 202.94,
+        "orig_jump_to_sec": 249.75,
+        "jump_delta_sec": 46.81,
+        "deviation_type": "skip_forward"
+      },
+      {
+        "vap_time_sec": 225.7,
+        "orig_jump_from_sec": 258.48,
+        "orig_jump_to_sec": 216.97,
+        "jump_delta_sec": -41.51,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 230.71,
+        "orig_jump_from_sec": 224.77,
+        "orig_jump_to_sec": 251.89,
+        "jump_delta_sec": 27.12,
+        "deviation_type": "skip_forward"
+      },
+      {
+        "vap_time_sec": 235.73,
+        "orig_jump_from_sec": 259.78,
+        "orig_jump_to_sec": 218.27,
+        "jump_delta_sec": -41.51,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 240.74,
+        "orig_jump_from_sec": 227.0,
+        "orig_jump_to_sec": 98.82,
+        "jump_delta_sec": -128.18,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 245.76,
+        "orig_jump_from_sec": 105.23,
+        "orig_jump_to_sec": 204.06,
+        "jump_delta_sec": 98.83,
+        "deviation_type": "skip_forward"
+      },
+      {
+        "vap_time_sec": 250.78,
+        "orig_jump_from_sec": 209.44,
+        "orig_jump_to_sec": 166.72,
+        "jump_delta_sec": -42.72,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 260.81,
+        "orig_jump_from_sec": 170.06,
+        "orig_jump_to_sec": 179.72,
+        "jump_delta_sec": 9.66,
+        "deviation_type": "skip_forward"
+      },
+      {
+        "vap_time_sec": 270.84,
+        "orig_jump_from_sec": 188.82,
+        "orig_jump_to_sec": 128.08,
+        "jump_delta_sec": -60.74,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 280.87,
+        "orig_jump_from_sec": 136.16,
+        "orig_jump_to_sec": 128.55,
+        "jump_delta_sec": -7.61,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 290.9,
+        "orig_jump_from_sec": 137.93,
+        "orig_jump_to_sec": 128.92,
+        "jump_delta_sec": -9.01,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 300.93,
+        "orig_jump_from_sec": 139.04,
+        "orig_jump_to_sec": 130.31,
+        "jump_delta_sec": -8.73,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 305.95,
+        "orig_jump_from_sec": 134.77,
+        "orig_jump_to_sec": 128.55,
+        "jump_delta_sec": -6.22,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 310.96,
+        "orig_jump_from_sec": 133.56,
+        "orig_jump_to_sec": 185.2,
+        "jump_delta_sec": 51.64,
+        "deviation_type": "skip_forward"
+      },
+      {
+        "vap_time_sec": 315.98,
+        "orig_jump_from_sec": 191.89,
+        "orig_jump_to_sec": 128.82,
+        "jump_delta_sec": -63.07,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 320.99,
+        "orig_jump_from_sec": 133.84,
+        "orig_jump_to_sec": 126.04,
+        "jump_delta_sec": -7.8,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 326.01,
+        "orig_jump_from_sec": 132.35,
+        "orig_jump_to_sec": 184.65,
+        "jump_delta_sec": 52.3,
+        "deviation_type": "skip_forward"
+      },
+      {
+        "vap_time_sec": 331.02,
+        "orig_jump_from_sec": 189.01,
+        "orig_jump_to_sec": 128.55,
+        "jump_delta_sec": -60.46,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 336.04,
+        "orig_jump_from_sec": 133.56,
+        "orig_jump_to_sec": 185.57,
+        "jump_delta_sec": 52.01,
+        "deviation_type": "skip_forward"
+      },
+      {
+        "vap_time_sec": 341.05,
+        "orig_jump_from_sec": 191.52,
+        "orig_jump_to_sec": 128.82,
+        "jump_delta_sec": -62.7,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 346.07,
+        "orig_jump_from_sec": 134.68,
+        "orig_jump_to_sec": 180.28,
+        "jump_delta_sec": 45.6,
+        "deviation_type": "skip_forward"
+      },
+      {
+        "vap_time_sec": 356.1,
+        "orig_jump_from_sec": 190.31,
+        "orig_jump_to_sec": 182.79,
+        "jump_delta_sec": -7.52,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 366.13,
+        "orig_jump_from_sec": 191.89,
+        "orig_jump_to_sec": 183.07,
+        "jump_delta_sec": -8.82,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 371.15,
+        "orig_jump_from_sec": 188.82,
+        "orig_jump_to_sec": 180.28,
+        "jump_delta_sec": -8.54,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 380.81,
+        "orig_jump_from_sec": 190.22,
+        "orig_jump_to_sec": 182.79,
+        "jump_delta_sec": -7.43,
+        "deviation_type": "loop_back"
+      }
+    ]
+  },
+  "meyerian_syntax": {
+    "onset_density_orig_per_sec": 4.08,
+    "onset_density_vap_per_sec": 4.77,
+    "loop_coverage_ratio": 0.962,
+    "detected_loops": [
+      {
+        "loop_group_id": "L1",
+        "orig_start_sec": 146.1,
+        "orig_end_sec": 150.56,
+        "repetitions": 2,
+        "duration_sec_total": 20.06,
+        "description": "Orig 2:26–2:31 (×2)"
+      },
+      {
+        "loop_group_id": "L2",
+        "orig_start_sec": 23.96,
+        "orig_end_sec": 28.14,
+        "repetitions": 5,
+        "duration_sec_total": 60.19,
+        "description": "Orig 0:24–0:28 (×5)"
+      },
+      {
+        "loop_group_id": "L3",
+        "orig_start_sec": 251.89,
+        "orig_end_sec": 257.83,
+        "repetitions": 5,
+        "duration_sec_total": 50.15,
+        "description": "Orig 4:12–4:18 (×5)"
+      },
+      {
+        "loop_group_id": "L4",
+        "orig_start_sec": 28.7,
+        "orig_end_sec": 35.85,
+        "repetitions": 2,
+        "duration_sec_total": 20.07,
+        "description": "Orig 0:29–0:36 (×2)"
+      },
+      {
+        "loop_group_id": "L5",
+        "orig_start_sec": 265.36,
+        "orig_end_sec": 271.67,
+        "repetitions": 4,
+        "duration_sec_total": 35.11,
+        "description": "Orig 4:25–4:32 (×4)"
+      },
+      {
+        "loop_group_id": "L6",
+        "orig_start_sec": 220.87,
+        "orig_end_sec": 224.77,
+        "repetitions": 4,
+        "duration_sec_total": 40.12,
+        "description": "Orig 3:41–3:45 (×4)"
+      },
+      {
+        "loop_group_id": "L7",
+        "orig_start_sec": 107.37,
+        "orig_end_sec": 112.29,
+        "repetitions": 2,
+        "duration_sec_total": 20.06,
+        "description": "Orig 1:47–1:52 (×2)"
+      },
+      {
+        "loop_group_id": "L8",
+        "orig_start_sec": 48.58,
+        "orig_end_sec": 52.76,
+        "repetitions": 2,
+        "duration_sec_total": 20.06,
+        "description": "Orig 0:49–0:53 (×2)"
+      },
+      {
+        "loop_group_id": "L9",
+        "orig_start_sec": 98.82,
+        "orig_end_sec": 105.23,
+        "repetitions": 3,
+        "duration_sec_total": 30.1,
+        "description": "Orig 1:39–1:45 (×3)"
+      },
+      {
+        "loop_group_id": "L10",
+        "orig_start_sec": 182.79,
+        "orig_end_sec": 186.22,
+        "repetitions": 6,
+        "duration_sec_total": 89.91,
+        "description": "Orig 3:03–3:06 (×6)"
+      },
+      {
+        "loop_group_id": "L11",
+        "orig_start_sec": 130.31,
+        "orig_end_sec": 132.35,
+        "repetitions": 11,
+        "duration_sec_total": 110.34,
+        "description": "Orig 2:10–2:12 (×11)"
+      },
+      {
+        "loop_group_id": "L12",
+        "orig_start_sec": 197.65,
+        "orig_end_sec": 202.94,
+        "repetitions": 2,
+        "duration_sec_total": 25.08,
+        "description": "Orig 3:18–3:23 (×2)"
+      },
+      {
+        "loop_group_id": "L13",
+        "orig_start_sec": 185.57,
+        "orig_end_sec": 188.82,
+        "repetitions": 5,
+        "duration_sec_total": 50.15,
+        "description": "Orig 3:06–3:09 (×5)"
+      }
+    ],
+    "abrupt_cuts_count": 57,
+    "loop_back_cuts_count": 36,
+    "skip_forward_cuts_count": 21,
+    "harmonic_stasis_index": 0.815,
+    "harmony": {
+      "harmonic_change_rate_orig_per_min": 3.31,
+      "harmonic_change_rate_vap_per_min": 8.44,
+      "top_chords_orig": [
+        "Am7",
+        "Gm7",
+        "Emaj7",
+        "C#m7",
+        "Dmaj7"
+      ],
+      "top_chords_vap": [
+        "Am7",
+        "A#maj7",
+        "C7",
+        "Gmaj7",
+        "D#maj7"
+      ],
+      "precadential_cuts_count": 19,
+      "chords_orig": [
+        {
+          "start_sec": 0.0,
+          "end_sec": 10.73,
+          "chord": "C#m7"
+        },
+        {
+          "start_sec": 10.73,
+          "end_sec": 17.37,
+          "chord": "D#maj7"
+        },
+        {
+          "start_sec": 17.37,
+          "end_sec": 21.46,
+          "chord": "Dm7"
+        },
+        {
+          "start_sec": 21.46,
+          "end_sec": 57.21,
+          "chord": "Am7"
+        },
+        {
+          "start_sec": 57.21,
+          "end_sec": 71.01,
+          "chord": "Gm7"
+        },
+        {
+          "start_sec": 71.01,
+          "end_sec": 94.51,
+          "chord": "Am7"
+        },
+        {
+          "start_sec": 94.51,
+          "end_sec": 118.0,
+          "chord": "Gm7"
+        },
+        {
+          "start_sec": 118.0,
+          "end_sec": 146.1,
+          "chord": "Am7"
+        },
+        {
+          "start_sec": 146.1,
+          "end_sec": 150.7,
+          "chord": "Dmaj7"
+        },
+        {
+          "start_sec": 150.7,
+          "end_sec": 172.15,
+          "chord": "Gm7"
+        },
+        {
+          "start_sec": 172.15,
+          "end_sec": 198.21,
+          "chord": "Am7"
+        },
+        {
+          "start_sec": 198.21,
+          "end_sec": 200.76,
+          "chord": "A#maj7"
+        },
+        {
+          "start_sec": 200.76,
+          "end_sec": 205.36,
+          "chord": "Dmaj7"
+        },
+        {
+          "start_sec": 205.36,
+          "end_sec": 221.7,
+          "chord": "Am7"
+        },
+        {
+          "start_sec": 221.7,
+          "end_sec": 236.01,
+          "chord": "Gm7"
+        },
+        {
+          "start_sec": 236.01,
+          "end_sec": 296.29,
+          "chord": "Am7"
+        },
+        {
+          "start_sec": 296.29,
+          "end_sec": 308.55,
+          "chord": "Emaj7"
+        }
+      ],
+      "chords_vap": [
+        {
+          "start_sec": 0.0,
+          "end_sec": 4.09,
+          "chord": "Cmaj7"
+        },
+        {
+          "start_sec": 4.09,
+          "end_sec": 8.17,
+          "chord": "Amaj7"
+        },
+        {
+          "start_sec": 8.17,
+          "end_sec": 12.26,
+          "chord": "Dmaj7"
+        },
+        {
+          "start_sec": 12.26,
+          "end_sec": 16.86,
+          "chord": "Gmaj7"
+        },
+        {
+          "start_sec": 16.86,
+          "end_sec": 25.03,
+          "chord": "Am"
+        },
+        {
+          "start_sec": 25.03,
+          "end_sec": 29.12,
+          "chord": "Dmaj7"
+        },
+        {
+          "start_sec": 29.12,
+          "end_sec": 93.99,
+          "chord": "Am7"
+        },
+        {
+          "start_sec": 93.99,
+          "end_sec": 100.64,
+          "chord": "D#maj7"
+        },
+        {
+          "start_sec": 100.64,
+          "end_sec": 114.43,
+          "chord": "Gmaj7"
+        },
+        {
+          "start_sec": 114.43,
+          "end_sec": 127.2,
+          "chord": "Am7"
+        },
+        {
+          "start_sec": 127.2,
+          "end_sec": 133.84,
+          "chord": "D#maj7"
+        },
+        {
+          "start_sec": 133.84,
+          "end_sec": 139.97,
+          "chord": "Gmaj7"
+        },
+        {
+          "start_sec": 139.97,
+          "end_sec": 142.01,
+          "chord": "Cmaj7"
+        },
+        {
+          "start_sec": 142.01,
+          "end_sec": 148.14,
+          "chord": "A#maj7"
+        },
+        {
+          "start_sec": 148.14,
+          "end_sec": 156.32,
+          "chord": "C7"
+        },
+        {
+          "start_sec": 156.32,
+          "end_sec": 164.49,
+          "chord": "A#maj7"
+        },
+        {
+          "start_sec": 164.49,
+          "end_sec": 172.15,
+          "chord": "C7"
+        },
+        {
+          "start_sec": 172.15,
+          "end_sec": 177.26,
+          "chord": "Dmaj7"
+        },
+        {
+          "start_sec": 177.26,
+          "end_sec": 181.86,
+          "chord": "D#maj7"
+        },
+        {
+          "start_sec": 181.86,
+          "end_sec": 187.99,
+          "chord": "Gmaj7"
+        },
+        {
+          "start_sec": 187.99,
+          "end_sec": 194.63,
+          "chord": "Dm7"
+        },
+        {
+          "start_sec": 194.63,
+          "end_sec": 203.31,
+          "chord": "C7"
+        },
+        {
+          "start_sec": 203.31,
+          "end_sec": 213.02,
+          "chord": "A#maj7"
+        },
+        {
+          "start_sec": 213.02,
+          "end_sec": 220.17,
+          "chord": "C7"
+        },
+        {
+          "start_sec": 220.17,
+          "end_sec": 233.96,
+          "chord": "D7"
+        },
+        {
+          "start_sec": 233.96,
+          "end_sec": 240.09,
+          "chord": "Am7"
+        },
+        {
+          "start_sec": 240.09,
+          "end_sec": 252.35,
+          "chord": "D#maj7"
+        },
+        {
+          "start_sec": 252.35,
+          "end_sec": 261.04,
+          "chord": "Dm7"
+        },
+        {
+          "start_sec": 261.04,
+          "end_sec": 265.13,
+          "chord": "Am7"
+        },
+        {
+          "start_sec": 265.13,
+          "end_sec": 269.21,
+          "chord": "A#maj7"
+        },
+        {
+          "start_sec": 269.21,
+          "end_sec": 273.3,
+          "chord": "Am7"
+        },
+        {
+          "start_sec": 273.3,
+          "end_sec": 277.39,
+          "chord": "A#maj7"
+        },
+        {
+          "start_sec": 277.39,
+          "end_sec": 281.47,
+          "chord": "Am7"
+        },
+        {
+          "start_sec": 281.47,
+          "end_sec": 286.07,
+          "chord": "A#maj7"
+        },
+        {
+          "start_sec": 286.07,
+          "end_sec": 289.65,
+          "chord": "Am7"
+        },
+        {
+          "start_sec": 289.65,
+          "end_sec": 294.24,
+          "chord": "A#maj7"
+        },
+        {
+          "start_sec": 294.24,
+          "end_sec": 298.33,
+          "chord": "Am7"
+        },
+        {
+          "start_sec": 298.33,
+          "end_sec": 302.42,
+          "chord": "A#maj7"
+        },
+        {
+          "start_sec": 302.42,
+          "end_sec": 306.5,
+          "chord": "Am7"
+        },
+        {
+          "start_sec": 306.5,
+          "end_sec": 311.1,
+          "chord": "A#maj7"
+        },
+        {
+          "start_sec": 311.1,
+          "end_sec": 315.19,
+          "chord": "Am7"
+        },
+        {
+          "start_sec": 315.19,
+          "end_sec": 336.13,
+          "chord": "A#maj7"
+        },
+        {
+          "start_sec": 336.13,
+          "end_sec": 340.22,
+          "chord": "Am7"
+        },
+        {
+          "start_sec": 340.22,
+          "end_sec": 344.31,
+          "chord": "A#maj7"
+        },
+        {
+          "start_sec": 344.31,
+          "end_sec": 348.39,
+          "chord": "Am7"
+        },
+        {
+          "start_sec": 348.39,
+          "end_sec": 352.48,
+          "chord": "A#maj7"
+        },
+        {
+          "start_sec": 352.48,
+          "end_sec": 356.57,
+          "chord": "Am7"
+        },
+        {
+          "start_sec": 356.57,
+          "end_sec": 361.16,
+          "chord": "A#maj7"
+        },
+        {
+          "start_sec": 361.16,
+          "end_sec": 365.25,
+          "chord": "Am7"
+        },
+        {
+          "start_sec": 365.25,
+          "end_sec": 369.34,
+          "chord": "A#maj7"
+        },
+        {
+          "start_sec": 369.34,
+          "end_sec": 373.42,
+          "chord": "Am7"
+        },
+        {
+          "start_sec": 373.42,
+          "end_sec": 377.51,
+          "chord": "A#maj7"
+        },
+        {
+          "start_sec": 377.51,
+          "end_sec": 381.6,
+          "chord": "Am"
+        },
+        {
+          "start_sec": 381.6,
+          "end_sec": 386.19,
+          "chord": "A#maj7"
+        },
+        {
+          "start_sec": 386.19,
+          "end_sec": 390.79,
+          "chord": "Am"
+        }
+      ]
+    },
+    "vocal_semantics": {
+      "vocal_presence_orig": 0.532,
+      "vocal_presence_vap": 0.067,
+      "f0_median_orig_hz": 331.0,
+      "f0_median_vap_hz": 441.7,
+      "vocal_pitch_shift_semitones": 5.0,
+      "vocal_centroid_orig_hz": 2489.5,
+      "vocal_centroid_vap_hz": 2256.1,
+      "vocal_darkening_ratio": 0.094,
+      "vocal_mid_phrase_cuts_count": 1,
+      "vocal_depersonalization_index": 0.098
+    }
+  },
+  "remediation_timbre_fx": {
+    "spectral_centroid_orig_hz": 3110.5,
+    "spectral_centroid_vap_hz": 2545.6,
+    "brightness_loss_ratio": 0.182,
+    "spectral_rolloff85_orig_hz": 6241.9,
+    "spectral_rolloff85_vap_hz": 5492.5,
+    "high_freq_energy_delta_db": -2.27,
+    "loudness_lufs_orig": -12.53,
+    "loudness_lufs_vap": -14.22,
+    "crest_factor_orig_db": 13.78,
+    "crest_factor_vap_db": 12.85,
+    "crest_factor_delta_db": -0.94,
+    "spatial_reverb": {
+      "estimated_rt60_orig_sec": 0.46,
+      "estimated_rt60_vap_sec": 0.39,
+      "added_reverb_delta_sec": -0.07,
+      "stereo_width_orig": 0.204,
+      "stereo_width_vap": 0.228,
+      "stereo_width_delta": 0.024
+    }
+  },
+  "affective_space": {
+    "orig_valence": 0.58,
+    "orig_arousal": 0.55,
+    "vap_valence": 0.278,
+    "vap_arousal": -0.208,
+    "regime_label": "Remediación Atmosférica Moderada"
+  },
+  "summary_indices": {
+    "harmonic_stasis_score": 0.815,
+    "rhythmic_dissolution_score": 0.088,
+    "vocal_depersonalization_score": 0.098,
+    "medium_degradation_score": 0.116,
+    "overall_expectation_frustration_index": 0.279
+  }
+}

@@ -1,0 +1,310 @@
+{
+  "schema_version": "2.0.0",
+  "pair_id": "plastic_love__05_vaporwave_chillero",
+  "metadata": {
+    "original": {
+      "path": "./data/audio/01_Mariya_Takeuchi_Plastic_Love_Original.mp3",
+      "title": "01_Mariya_Takeuchi_Plastic_Love_Original",
+      "artist": "Unknown",
+      "year": null,
+      "subgenre_tag": null,
+      "duration_sec": 308.6,
+      "sample_rate": 44100,
+      "sha256": "dbab2b654d6037c4"
+    },
+    "remediation": {
+      "path": "./data/audio/05_Plastic_Love_Vaporwave_chillero.mp3",
+      "title": "05_Plastic_Love_Vaporwave_chillero",
+      "artist": "Unknown",
+      "year": null,
+      "subgenre_tag": null,
+      "duration_sec": 290.28,
+      "sample_rate": 44100,
+      "sha256": "a3bae9e908237dd3"
+    }
+  },
+  "global_transformations": {
+    "tempo_original_bpm": 103.36,
+    "tempo_remediation_bpm": 86.13,
+    "tempo_ratio": 0.827,
+    "slowdown_percent": -17.3,
+    "pitch_shift_semitones": -1.56,
+    "pitch_shift_cents": -156.0,
+    "expected_varispeed_cents": -328.8,
+    "varispeed_coupled": false,
+    "key_original": "G major",
+    "key_remediation": "F minor",
+    "used_stems": true
+  },
+  "sample_alignment": {
+    "method_primary": "cqt_cens_subsequence_dtw",
+    "mean_alignment_confidence": 0.985,
+    "original_coverage_ratio": 0.756,
+    "remediation_matched_ratio": 0.968,
+    "segments": [
+      {
+        "segment_id": 1,
+        "vap_start_sec": 0.0,
+        "vap_end_sec": 165.51,
+        "orig_start_sec": 11.05,
+        "orig_end_sec": 146.84,
+        "local_tempo_ratio": 0.827,
+        "confidence": 0.985,
+        "is_loop_instance": false,
+        "loop_group_id": null,
+        "label": "Flujo lineal"
+      },
+      {
+        "segment_id": 2,
+        "vap_start_sec": 160.5,
+        "vap_end_sec": 280.87,
+        "orig_start_sec": 197.74,
+        "orig_end_sec": 295.17,
+        "local_tempo_ratio": 0.84,
+        "confidence": 0.985,
+        "is_loop_instance": false,
+        "loop_group_id": null,
+        "label": "Flujo lineal"
+      }
+    ],
+    "abrupt_cuts": [
+      {
+        "vap_time_sec": 160.5,
+        "orig_jump_from_sec": 146.84,
+        "orig_jump_to_sec": 197.74,
+        "jump_delta_sec": 50.9,
+        "deviation_type": "skip_forward"
+      }
+    ]
+  },
+  "meyerian_syntax": {
+    "onset_density_orig_per_sec": 4.08,
+    "onset_density_vap_per_sec": 3.8,
+    "loop_coverage_ratio": 0.0,
+    "detected_loops": [],
+    "abrupt_cuts_count": 1,
+    "loop_back_cuts_count": 0,
+    "skip_forward_cuts_count": 1,
+    "harmonic_stasis_index": 0.073,
+    "harmony": {
+      "harmonic_change_rate_orig_per_min": 3.31,
+      "harmonic_change_rate_vap_per_min": 2.69,
+      "top_chords_orig": [
+        "Am7",
+        "Gm7",
+        "Emaj7",
+        "C#m7",
+        "Dmaj7"
+      ],
+      "top_chords_vap": [
+        "Gm7",
+        "G#maj7",
+        "C#maj7",
+        "Fmaj7",
+        "Fm7"
+      ],
+      "precadential_cuts_count": 0,
+      "chords_orig": [
+        {
+          "start_sec": 0.0,
+          "end_sec": 10.73,
+          "chord": "C#m7"
+        },
+        {
+          "start_sec": 10.73,
+          "end_sec": 17.37,
+          "chord": "D#maj7"
+        },
+        {
+          "start_sec": 17.37,
+          "end_sec": 21.46,
+          "chord": "Dm7"
+        },
+        {
+          "start_sec": 21.46,
+          "end_sec": 57.21,
+          "chord": "Am7"
+        },
+        {
+          "start_sec": 57.21,
+          "end_sec": 71.01,
+          "chord": "Gm7"
+        },
+        {
+          "start_sec": 71.01,
+          "end_sec": 94.51,
+          "chord": "Am7"
+        },
+        {
+          "start_sec": 94.51,
+          "end_sec": 118.0,
+          "chord": "Gm7"
+        },
+        {
+          "start_sec": 118.0,
+          "end_sec": 146.1,
+          "chord": "Am7"
+        },
+        {
+          "start_sec": 146.1,
+          "end_sec": 150.7,
+          "chord": "Dmaj7"
+        },
+        {
+          "start_sec": 150.7,
+          "end_sec": 172.15,
+          "chord": "Gm7"
+        },
+        {
+          "start_sec": 172.15,
+          "end_sec": 198.21,
+          "chord": "Am7"
+        },
+        {
+          "start_sec": 198.21,
+          "end_sec": 200.76,
+          "chord": "A#maj7"
+        },
+        {
+          "start_sec": 200.76,
+          "end_sec": 205.36,
+          "chord": "Dmaj7"
+        },
+        {
+          "start_sec": 205.36,
+          "end_sec": 221.7,
+          "chord": "Am7"
+        },
+        {
+          "start_sec": 221.7,
+          "end_sec": 236.01,
+          "chord": "Gm7"
+        },
+        {
+          "start_sec": 236.01,
+          "end_sec": 296.29,
+          "chord": "Am7"
+        },
+        {
+          "start_sec": 296.29,
+          "end_sec": 308.55,
+          "chord": "Emaj7"
+        }
+      ],
+      "chords_vap": [
+        {
+          "start_sec": 0.0,
+          "end_sec": 17.37,
+          "chord": "Fm7"
+        },
+        {
+          "start_sec": 17.37,
+          "end_sec": 56.7,
+          "chord": "Gm7"
+        },
+        {
+          "start_sec": 56.7,
+          "end_sec": 67.43,
+          "chord": "C#maj7"
+        },
+        {
+          "start_sec": 67.43,
+          "end_sec": 85.31,
+          "chord": "Fmaj7"
+        },
+        {
+          "start_sec": 85.31,
+          "end_sec": 102.17,
+          "chord": "Gm7"
+        },
+        {
+          "start_sec": 102.17,
+          "end_sec": 113.92,
+          "chord": "C#maj7"
+        },
+        {
+          "start_sec": 113.92,
+          "end_sec": 122.09,
+          "chord": "F#maj7"
+        },
+        {
+          "start_sec": 122.09,
+          "end_sec": 169.6,
+          "chord": "G#maj7"
+        },
+        {
+          "start_sec": 169.6,
+          "end_sec": 190.03,
+          "chord": "Gm7"
+        },
+        {
+          "start_sec": 190.03,
+          "end_sec": 206.89,
+          "chord": "C#maj7"
+        },
+        {
+          "start_sec": 206.89,
+          "end_sec": 215.06,
+          "chord": "Cm7"
+        },
+        {
+          "start_sec": 215.06,
+          "end_sec": 219.66,
+          "chord": "F#maj7"
+        },
+        {
+          "start_sec": 219.66,
+          "end_sec": 290.16,
+          "chord": "Gm7"
+        }
+      ]
+    },
+    "vocal_semantics": {
+      "vocal_presence_orig": 0.532,
+      "vocal_presence_vap": 0.609,
+      "f0_median_orig_hz": 331.0,
+      "f0_median_vap_hz": 318.4,
+      "vocal_pitch_shift_semitones": -0.67,
+      "vocal_centroid_orig_hz": 2489.5,
+      "vocal_centroid_vap_hz": 1986.3,
+      "vocal_darkening_ratio": 0.202,
+      "vocal_mid_phrase_cuts_count": 1,
+      "vocal_depersonalization_index": 0.243
+    }
+  },
+  "remediation_timbre_fx": {
+    "spectral_centroid_orig_hz": 3110.5,
+    "spectral_centroid_vap_hz": 2410.7,
+    "brightness_loss_ratio": 0.225,
+    "spectral_rolloff85_orig_hz": 6241.9,
+    "spectral_rolloff85_vap_hz": 5096.8,
+    "high_freq_energy_delta_db": -2.58,
+    "loudness_lufs_orig": -12.53,
+    "loudness_lufs_vap": -20.46,
+    "crest_factor_orig_db": 13.78,
+    "crest_factor_vap_db": 17.5,
+    "crest_factor_delta_db": 3.72,
+    "spatial_reverb": {
+      "estimated_rt60_orig_sec": 0.46,
+      "estimated_rt60_vap_sec": 0.68,
+      "added_reverb_delta_sec": 0.22,
+      "stereo_width_orig": 0.204,
+      "stereo_width_vap": 0.34,
+      "stereo_width_delta": 0.136
+    }
+  },
+  "affective_space": {
+    "orig_valence": 0.58,
+    "orig_arousal": 0.55,
+    "vap_valence": -0.113,
+    "vap_arousal": 0.056,
+    "regime_label": "Anemoia / Melancolía Hipnótica (Vaporwave)"
+  },
+  "summary_indices": {
+    "harmonic_stasis_score": 0.073,
+    "rhythmic_dissolution_score": 0.131,
+    "vocal_depersonalization_score": 0.243,
+    "medium_degradation_score": 0.177,
+    "overall_expectation_frustration_index": 0.156
+  }
+}

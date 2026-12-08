@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>vaporwave-mir v2 — Anatomía Visual de la Transformación Afectiva</title>
+  <style>
+    :root {
+      --bg: #0c1017;
+      --panel: #141a24;
+      --panel-2: #1b2332;
+      --border: #283347;
+      --text: #eef2f8;
+      --muted: #8f9db5;
+      --accent: #38bdf8;
+      --orig: #34d399;
+      --vap: #c084fc;
+      --loop-back: #ef4444;
+      --skip-fwd: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding: 16px 22px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    header h1 { font-size: 1.1rem; font-weight: 700; }
+    header .sub { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    select, button {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    select:hover, button:hover { border-color: var(--accent); }
+    button.primary { background: #0284c7; border-color: #38bdf8; font-weight: 600; }
+    button.orig-btn { background: #059669; border-color: #34d399; font-weight: 600; color: #fff; }
+    button.vap-btn { background: #7e22ce; border-color: #c084fc; font-weight: 600; color: #fff; }
+    button.ab-active { background: #16a34a; border-color: #4ade80; font-weight: 600; }
+    button.theory-btn { border-color: #7c3aed; color: #ddd6fe; }
+    button.theory-btn.active { background: #5b21b6; border-color: #a78bfa; color: #fff; font-weight: 600; }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .card-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #cbd5e1;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Top Story Row: 5 Human Gauges + 2D Affective Quadrant */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 1050px) { .story-grid { grid-template-columns: 1fr; } }
+
+    .gauge-list { display: flex; flex-direction: column; gap: 10px; }
+    .gauge-row { display: grid; grid-template-columns: 135px 1fr 125px; align-items: center; gap: 10px; }
+    .gauge-name { font-size: 0.83rem; font-weight: 600; }
+    .gauge-track-wrap { display: flex; flex-direction: column; gap: 3px; }
+    .gauge-poles { display: flex; justify-content: space-between; font-size: 0.69rem; color: var(--muted); }
+    .gauge-track {
+      height: 10px;
+      border-radius: 999px;
+      background: #0b0f17;
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .gauge-center { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: #475569; }
+    .gauge-fill {
+      position: absolute;
+      top: 1px;
+      bottom: 1px;
+      border-radius: 999px;
+      transition: left 0.3s, width 0.3s;
+    }
+    .gauge-val { font-family: ui-monospace, Consolas, monospace; font-size: 0.78rem; text-align: right; color: #e2e8f0; }
+    @media (max-width: 640px) {
+      body { padding: 10px 10px; }
+      header h1 { font-size: 0.96rem; }
+      .gauge-row { grid-template-columns: 1fr auto; gap: 4px 8px; }
+      .gauge-track-wrap { grid-column: 1 / -1; order: 3; }
+      .live-banner { flex-direction: column; align-items: flex-start; }
+      .controls button, .fragment-btns button { flex: 1 1 auto; padding: 9px 10px; }
+      #ribbonCanvas { height: 245px; touch-action: none; }
+    }
+
+    #affectCanvas { width: 100%; height: 190px; display: block; border-radius: 8px; background: #0b0f17; }
+    .regime-pill {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(192, 132, 252, 0.16);
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      color: #e9d5ff;
+    }
+
+    /* Toggleable Meyer + Gestalt Panel */
+    .theory-panel {
+      display: none;
+      background: linear-gradient(180deg, #17182b 0%, #141a24 100%);
+      border: 1px solid #4c1d95;
+      border-left: 4px solid #a78bfa;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .theory-panel.open { display: block; }
+    .theory-live-box {
+      background: rgba(167, 139, 250, 0.10);
+      border: 1px solid rgba(167, 139, 250, 0.30);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-size: 0.83rem;
+    }
+    .theory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+    }
+    .theory-card {
+      background: rgba(20, 26, 36, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .theory-card.highlight { border-color: #a78bfa; background: rgba(91, 33, 182, 0.2); }
+    .theory-card h3 { font-size: 0.82rem; color: #c4b5fd; margin-bottom: 4px; }
+    .theory-card p { font-size: 0.77rem; color: #cbd5e1; }
+
+    /* Main Visual Workspace */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 14px;
+    }
+    @media (max-width: 1100px) { .workspace-grid { grid-template-columns: 1fr; } }
+
+    .view-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; align-items: center; }
+    .view-tab {
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .view-tab.active { background: #1e3a5f; border-color: var(--accent); color: #fff; font-weight: 600; }
+    .view-tab.frag-on { background: #0e4a5c; border-color: #38bdf8; color: #e0f2fe; font-weight: 600; }
+
+    .live-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--panel-2);
+      border-left: 4px solid var(--accent);
+      margin-bottom: 10px;
+    }
+    .live-banner.alert-loop { background: rgba(239, 68, 68, 0.18); border-left-color: var(--loop-back); }
+    .live-banner.alert-skip { background: rgba(245, 158, 11, 0.18); border-left-color: var(--skip-fwd); }
+    .live-section { font-weight: 700; font-size: 0.94rem; }
+    .live-detail { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .live-chords {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 0.84rem;
+    }
+    .chord-pill {
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #0c1017;
+      border: 1px solid var(--border);
+      font-weight: 700;
+    }
+
+    canvas.stage {
+      width: 100%;
+      display: block;
+      border-radius: 8px;
+      background: #0b0f17;
+      cursor: crosshair;
+      margin-bottom: 10px;
+    }
+    #ribbonCanvas { height: 295px; }
+    #map2dCanvas { height: 295px; display: none; }
+
+    /* Interactive Fragment A/B Deck (toggleable) */
+    .fragment-deck {
+      display: none;
+      background: linear-gradient(90deg, rgba(52, 211, 153, 0.08) 0%, rgba(192, 132, 252, 0.10) 100%);
+      border: 1px solid #3b4b68;
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin-bottom: 10px;
+    }
+    .fragment-deck.open { display: block; }
+    .fragment-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .fragment-title { font-size: 0.86rem; font-weight: 700; color: #f8fafc; }
+    .fragment-meta { font-size: 0.78rem; color: #cbd5e1; margin-bottom: 8px; }
+    .fragment-btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .scrubber-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding: 6px 10px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .time-pill { font-family: ui-monospace, Consolas, monospace; font-size: 0.8rem; min-width: 40px; text-align: center; }
+    #seekSlider { flex: 1; accent-color: var(--accent); cursor: pointer; }
+
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .controls .hint { font-size: 0.74rem; color: var(--muted); margin-left: auto; }
+
+    /* Right Column: Phase 3 Syntactic/Semantic Breakdown + Deviations */
+    .semantics-box {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .sem-item {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+    }
+    .sem-item .sem-h { font-size: 0.75rem; font-weight: 700; color: #93c5fd; text-transform: uppercase; margin-bottom: 4px; }
+    .sem-item .sem-b { font-size: 0.79rem; color: #dbe5f3; }
+
+    .dev-list {
+      max-height: 295px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .dev-item {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--loop-back);
+      border-radius: 6px;
+      padding: 7px 10px;
+      cursor: pointer;
+    }
+    .dev-item.skip { border-left-color: var(--skip-fwd); }
+    .dev-item.active { background: #26334a; border-color: var(--accent); }
+    .dev-top { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 600; }
+    .dev-sub { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+    .badge { font-size: 0.67rem; padding: 1px 6px; border-radius: 999px; font-weight: 600; }
+    .badge.loop { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+    .badge.skip { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>vaporwave-mir v2 · Anatomía Visual de la Transformación Afectiva</h1>
+      <div class="sub" id="pairSubtitle">Cargando análisis...</div>
+    </div>
+    <div class="header-actions">
+      <button id="btnTheory" class="theory-btn">📘 Marco Teórico: Meyer &amp; Gestalt (Off)</button>
+      <label for="pairSelect" style="font-size:0.8rem;color:var(--muted);">Par:</label>
+      <select id="pairSelect"></select>
+    </div>
+  </header>
+
+  <!-- Row 1: Human-first transformation summary + 2D Emotional Quadrant -->
+  <section class="story-grid">
+    <div class="card">
+      <div class="card-title">
+        <span>¿Qué le hizo la remediación a la canción original?</span>
+        <span id="varispeedBadge" style="font-size:0.74rem; color:var(--accent);"></span>
+      </div>
+      <div class="gauge-list" id="gaugeList"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Desplazamiento Afectivo (Euforia → Anemoia)</span>
+      </div>
+      <canvas id="affectCanvas"></canvas>
+      <div style="text-align:center;">
+        <span class="regime-pill" id="regimePill">Calculando régimen afectivo...</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toggleable Meyer & Gestalt Theory Panel -->
+  <section class="theory-panel" id="theoryPanel">
+    <div class="card-title" style="color:#ddd6fe;">
+      <span>Marco Analítico Vivo — Leonard B. Meyer (1956) &amp; Psicología de la Gestalt</span>
+      <span style="font-size:0.74rem; color:#c4b5fd;">Atajo: tecla T</span>
+    </div>
+    <div class="theory-live-box" id="theoryLiveBox">
+      Reproducí la canción o seleccioná un fragmento para ver el mecanismo perceptual activo.
+    </div>
+    <div class="theory-grid">
+      <div class="theory-card" id="cardContinuation">
+        <h3>1. Buena Continuación (Gestalt) &amp; Expectativa</h3>
+        <p>El City Pop proyecta continuidad lineal. Cada <strong>retroceso (↩)</strong> o <strong>salto (↪)</strong> rompe esa trayectoria e inhibe la tendencia a responder del oyente.</p>
+      </div>
+      <div class="theory-card" id="cardClosure">
+        <h3>2. Ley de Cierre &amp; Estasis Armónica</h3>
+        <p>Los bucles que cortan antes de resolver a la tónica (<strong>cortes pre-cadenciales</strong>) dejan la forma perceptualmente abierta: análogo sonoro de la <em>hauntología</em>.</p>
+      </div>
+      <div class="theory-card" id="cardFigureGround">
+        <h3>3. Figura–Fondo &amp; Despersonalización Vocal</h3>
+        <p>Ralentizar, oscurecer agudos, añadir reverberación (<em>mallsoft</em>) y cortar frases cantadas empuja la voz-figura hacia un fondo espectral (<em>anemoia</em>).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Row 2: Visual Ribbons / 2D Map + Fragment Selector + Syntactic/Semantic Sidebar -->
+  <div class="workspace-grid">
+    <div class="card">
+      <div class="view-tabs">
+        <button class="view-tab active" id="tabRibbon">🌊 Cintas Paralelas</button>
+        <button class="view-tab" id="tabMap2d">📐 Mapa Técnico 2D</button>
+        <button class="view-tab" id="btnToggleFragMode">🔍 Selección de Fragmento: Off</button>
+        <span id="stageHint" style="font-size:0.75rem; color:var(--muted); margin-left:auto;">
+          Hacé clic en cualquier punto para saltar · Tecla <code>B</code> alterna Original ↔ Resample.
+        </span>
+      </div>
+
+      <div class="live-banner" id="liveBanner">
+        <div>
+          <div class="live-section" id="liveSection">Listo para explorar</div>
+          <div class="live-detail" id="liveDetail">Presioná Play o seleccioná un fragmento en las cintas para comparar Original vs. Remediación.</div>
+        </div>
+        <div class="live-chords">
+          <div>
+            <div style="font-size:0.68rem; color:var(--orig);">ORIGINAL <strong id="tOrig">--:--</strong></div>
+            <div class="chord-pill" id="chordOrig" style="color:var(--orig);">—</div>
+          </div>
+          <div>
+            <div style="font-size:0.68rem; color:var(--vap);">REMEDIACIÓN <strong id="tVap">0:00</strong></div>
+            <div class="chord-pill" id="chordVap" style="color:var(--vap);">—</div>
+          </div>
+        </div>
+      </div>
+
+      <canvas class="stage" id="ribbonCanvas"></canvas>
+      <canvas class="stage" id="map2dCanvas"></canvas>
+
+      <!-- Interactive Fragment Selector A/B Deck -->
+      <div class="fragment-deck" id="fragmentDeck">
+        <div class="fragment-top">
+          <span class="fragment-title" id="fragTitle">🔍 Selector de Fragmento (Modo Lupa A/B)</span>
+          <label style="font-size:0.78rem; color:#cbd5e1; display:flex; align-items:center; gap:5px; cursor:pointer;">
+            <input type="checkbox" id="fragLoopChk" checked /> Repetir fragmento en bucle
+          </label>
+        </div>
+        <div class="fragment-meta" id="fragMeta">
+          Arrastrá sobre la barra inferior de la Remediación o hacé clic en cualquier bloque/cinta para aislar un tramo y escucharlo tanto en el Original como en el Vaporwave.
+        </div>
+        <div class="fragment-btns">
+          <button id="btnPlayFragOrig" class="orig-btn" disabled>▶ Escuchar SOLO fragmento (Original)</button>
+          <button id="btnPlayFragVap" class="vap-btn" disabled>▶ Escuchar SOLO fragmento (Remediación)</button>
+          <button id="btnClearFrag" disabled>✕ Quitar selección</button>
+        </div>
+      </div>
+
+      <div class="scrubber-row">
+        <span class="time-pill" id="scrubCur">0:00</span>
+        <input type="range" id="seekSlider" min="0" max="100" step="0.1" value="0" />
+        <span class="time-pill" id="scrubDur">0:00</span>
+      </div>
+
+      <div class="controls">
+        <button id="btnPlay" class="primary">▶ Play Completo</button>
+        <button id="btnAB" class="orig-btn">⇄ Cambiar a ORIGINAL (mismo instante)</button>
+        <button id="btnBack5">⏪ -5s</button>
+        <button id="btnFwd5">+5s ⏩</button>
+        <button id="btnPrevCut">⏮ Corte ant.</button>
+        <button id="btnNextCut">⏭ Corte sig.</button>
+        <span class="hint"><code>Espacio</code> Play · <code>←/→</code> ±5s · <code>B</code> Original↔Resample · <code>T</code> Teoría</span>
+      </div>
+
+      <audio id="audioVap" preload="metadata"></audio>
+      <audio id="audioOrig" preload="metadata"></audio>
+    </div>
+
+    <!-- Right Column: Deep Syntactic / Semantic Analysis + Deviations -->
+    <div class="card">
+      <div class="card-title">
+        <span>Transformación Sintáctica y Semántica</span>
+      </div>
+      <div class="semantics-box" id="semanticsBox"></div>
+
+      <div class="card-title" style="margin-top:6px;">
+        <span>Cortes y Desviaciones</span>
+        <span id="cutCount" style="font-size:0.75rem; color:var(--muted);">0</span>
+      </div>
+      <div class="dev-list" id="devList"></div>
+    </div>
+  </div>
+
+<script>
+const PALETTE = ["#10b981", "#f97316", "#a855f7", "#ec4899", "#eab308", "#14b8a6", "#6366f1", "#84cc16"];
+const LINEAR_COLOR = "#38bdf8";
+const LOOP_BACK_COLOR = "#ef4444";
+const SKIP_COLOR = "#f59e0b";
+
+const STATIC_AUDIO_MAP = {"plastic_love__02_slowed_reverb": {"original": "./data/audio/01_Mariya_Takeuchi_Plastic_Love_Original.mp3", "remediation": "./data/audio/02_Plastic_Love_Slowed_Reverb.mp3"}, "plastic_love__03_night_tempo_ff": {"original": "./data/audio/01_Mariya_Takeuchi_Plastic_Love_Original.mp3", "remediation": "./data/audio/03_Night_Tempo_Plastic_Love_100_Pure_Remastered.mp3"}, "plastic_love__04_astrophysics": {"original": "./data/audio/01_Mariya_Takeuchi_Plastic_Love_Original.mp3", "remediation": "./data/audio/04_Astrophysics_Plastic_Love.mp3"}, "plastic_love__05_vaporwave_chillero": {"original": "./data/audio/01_Mariya_Takeuchi_Plastic_Love_Original.mp3", "remediation": "./data/audio/05_Plastic_Love_Vaporwave_chillero.mp3"}};
+let pairsList = [];
+let report = null;
+let loopColors = {};
+let activeMode = "vap"; // "vap" | "orig"
+let viewTab = "ribbon"; // "ribbon" | "map2d"
+let theoryOpen = false;
+let isScrubbing = false;
+let rafId = null;
+
+// Fragment selection & cut navigation state
+let fragmentModeEnabled = false;
+let selectedFrag = null;
+let fragmentPlayMode = null; // null | "orig" | "vap"
+let manualFragmentLock = false;
+let lastAutoSegId = null;
+let activeCutIndex = -1;
+let dragStartVap = null;
+let isDraggingFrag = false;
+let dragStartedOnTopBar = false;
+
+const audioVap = document.getElementById("audioVap");
+const audioOrig = document.getElementById("audioOrig");
+const affectCanvas = document.getElementById("affectCanvas");
+const ribbonCanvas = document.getElementById("ribbonCanvas");
+const map2dCanvas = document.getElementById("map2dCanvas");
+const seekSlider = document.getElementById("seekSlider");
+
+function fmtMMSS(sec) {
+  if (sec == null || !isFinite(sec)) return "--:--";
+  const s = Math.max(0, Math.floor(sec));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+}
+
+function getSegAt(tVap) {
+  if (!report) return null;
+  for (const s of report.sample_alignment.segments) {
+    if (tVap >= s.vap_start_sec && tVap <= s.vap_end_sec) return s;
+  }
+  return null;
+}
+
+function mapVapToOrig(tVap) {
+  const seg = getSegAt(tVap);
+  if (!seg) return null;
+  const span = Math.max(seg.vap_end_sec - seg.vap_start_sec, 0.001);
+  const frac = (tVap - seg.vap_start_sec) / span;
+  return seg.orig_start_sec + frac * (seg.orig_end_sec - seg.orig_start_sec);
+}
+
+function getChordAt(chordsList, t) {
+  if (!chordsList || t == null) return "—";
+  for (const c of chordsList) {
+    if (t >= c.start_sec && t <= c.end_sec) return c.chord;
+  }
+  return "—";
+}
+
+function getNearbyCut(tVap) {
+  if (!report) return null;
+  let best = null, bestDist = 1.6;
+  for (const c of report.sample_alignment.abrupt_cuts) {
+    const d = Math.abs(tVap - c.vap_time_sec);
+    if (d <= bestDist) { bestDist = d; best = c; }
+  }
+  return best;
+}
+
+function resizeCanvases() {
+  const dpr = window.devicePixelRatio || 1;
+  for (const c of [affectCanvas, ribbonCanvas, map2dCanvas]) {
+    const rect = c.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) continue;
+    c.width = Math.round(rect.width * dpr);
+    c.height = Math.round(rect.height * dpr);
+    c.getContext("2d").setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  drawAll();
+}
+
+function drawAffectiveQuadrant() {
+  if (!report || !report.affective_space) return;
+  const ctx = affectCanvas.getContext("2d");
+  const w = affectCanvas.getBoundingClientRect().width;
+  const h = affectCanvas.getBoundingClientRect().height;
+  const pad = 24;
+  ctx.clearRect(0, 0, w, h);
+
+  const cx = w / 2, cy = h / 2;
+  const pw = (w - pad * 2) / 2, ph = (h - pad * 2) / 2;
+
+  // Soft quadrant tints
+  ctx.fillStyle = "rgba(52, 211, 153, 0.08)";
+  ctx.fillRect(cx, pad, pw, ph); // Top-right: Euphoria
+  ctx.fillStyle = "rgba(192, 132, 252, 0.10)";
+  ctx.fillRect(pad, cy, pw, ph); // Bottom-left: Anemoia
+
+  // Axes
+  ctx.strokeStyle = "#334155";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(pad, cy); ctx.lineTo(w - pad, cy);
+  ctx.moveTo(cx, pad); ctx.lineTo(cx, h - pad);
+  ctx.stroke();
+
+  // Quadrant labels
+  ctx.font = "bold 10px sans-serif";
+  ctx.fillStyle = "#6ee7b7";
+  ctx.fillText("EUFORIA / BAILABLE", cx + 8, pad + 14);
+  ctx.fillStyle = "#d8b4fe";
+  ctx.fillText("ANEMOIA / MELANCOLÍA", pad + 6, h - pad - 6);
+  ctx.fillStyle = "#94a3b8";
+  ctx.font = "9.5px sans-serif";
+  ctx.fillText("TENSIÓN / OSCURO", pad + 6, pad + 14);
+  ctx.fillText("CALMA SUAVE", cx + 8, h - pad - 6);
+
+  const af = report.affective_space;
+  const ox = cx + af.orig_valence * pw;
+  const oy = cy - af.orig_arousal * ph;
+  const vx = cx + af.vap_valence * pw;
+  const vy = cy - af.vap_arousal * ph;
+
+  // Transformation arrow
+  ctx.strokeStyle = "#f472b6";
+  ctx.lineWidth = 2.6;
+  ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(vx, vy); ctx.stroke();
+
+  const ang = Math.atan2(vy - oy, vx - ox);
+  ctx.fillStyle = "#f472b6";
+  ctx.beginPath();
+  ctx.moveTo(vx, vy);
+  ctx.lineTo(vx - 10 * Math.cos(ang - 0.4), vy - 10 * Math.sin(ang - 0.4));
+  ctx.lineTo(vx - 10 * Math.cos(ang + 0.4), vy - 10 * Math.sin(ang + 0.4));
+  ctx.closePath();
+  ctx.fill();
+
+  // Original dot
+  ctx.fillStyle = "#34d399";
+  ctx.beginPath(); ctx.arc(ox, oy, 6, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#e2e8f0";
+  ctx.font = "bold 10px sans-serif";
+  ctx.fillText("City Pop", ox + 8, oy + 3);
+
+  // Remediation dot
+  ctx.fillStyle = "#c084fc";
+  ctx.beginPath(); ctx.arc(vx, vy, 7, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.fillStyle = "#f5d0fe";
+  ctx.fillText("Remediación", vx + 9, vy + 3);
+}
+
+function drawRibbonView() {
+  if (!report || viewTab !== "ribbon") return;
+  const ctx = ribbonCanvas.getContext("2d");
+  const w = ribbonCanvas.getBoundingClientRect().width;
+  const h = ribbonCanvas.getBoundingClientRect().height;
+  const padL = 22, padR = 22;
+  const plotW = w - padL - padR;
+
+  const origDur = Math.max(report.metadata.original.duration_sec, 1);
+  const vapDur = Math.max(report.metadata.remediation.duration_sec, 1);
+  const ox = (t) => padL + (Math.max(0, Math.min(origDur, t)) / origDur) * plotW;
+  const vx = (t) => padL + (Math.max(0, Math.min(vapDur, t)) / vapDur) * plotW;
+
+  const topY = 38, barH = 32;
+  const botY = h - 56;
+
+  ctx.clearRect(0, 0, w, h);
+
+  // Labels
+  ctx.font = "bold 11px sans-serif";
+  ctx.fillStyle = "#34d399";
+  ctx.fillText(`🎵 CANCIÓN ORIGINAL (${report.metadata.original.title} · ${fmtMMSS(origDur)})`, padL, 22);
+  ctx.fillStyle = "#c084fc";
+  ctx.fillText(`🌊 REMEDIACIÓN (${report.metadata.remediation.title} · ${fmtMMSS(vapDur)}) — Arrastrá aquí para seleccionar fragmento`, padL, h - 8);
+
+  // Base bars
+  ctx.fillStyle = "#182030";
+  ctx.fillRect(padL, topY, plotW, barH);
+  ctx.fillRect(padL, botY, plotW, barH);
+  ctx.strokeStyle = "#2b3850";
+  ctx.lineWidth = 1;
+  ctx.strokeRect(padL, topY, plotW, barH);
+  ctx.strokeRect(padL, botY, plotW, barH);
+
+  // Draw flowing ribbons connecting Original (top) -> Remediation (bottom)
+  const tVap = audioVap.currentTime || 0;
+  const activeSeg = getSegAt(tVap);
+
+  for (const seg of report.sample_alignment.segments) {
+    const col = seg.loop_group_id ? loopColors[seg.loop_group_id] : LINEAR_COLOR;
+    const isAct = activeSeg && activeSeg.segment_id === seg.segment_id;
+
+    const ox1 = ox(seg.orig_start_sec), ox2 = ox(seg.orig_end_sec);
+    const vx1 = vx(seg.vap_start_sec), vx2 = vx(seg.vap_end_sec);
+
+    // Top & bottom blocks with crisp 1px dividers so sections never blur together
+    ctx.fillStyle = col + (isAct ? "ee" : "99");
+    ctx.fillRect(ox1, topY, Math.max(2, ox2 - ox1), barH);
+    ctx.fillRect(vx1, botY, Math.max(2, vx2 - vx1), barH);
+    ctx.strokeStyle = "#0c1017";
+    ctx.lineWidth = 1.2;
+    ctx.strokeRect(vx1, botY, Math.max(2, vx2 - vx1), barH);
+
+    // Connecting ribbon (filled Bézier polygon)
+    const midY = (topY + barH + botY) / 2;
+    ctx.fillStyle = col + (isAct ? "55" : "24");
+    ctx.beginPath();
+    ctx.moveTo(ox1, topY + barH);
+    ctx.bezierCurveTo(ox1, midY, vx1, midY, vx1, botY);
+    ctx.lineTo(vx2, botY);
+    ctx.bezierCurveTo(vx2, midY, ox2, midY, ox2, topY + barH);
+    ctx.closePath();
+    ctx.fill();
+
+    if (isAct) {
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+    }
+
+    // Labels on bottom segments only when wide enough (zero text overlap)
+    const bw = vx2 - vx1;
+    const lbl = seg.loop_group_id || "Lineal";
+    ctx.font = "bold 10.5px sans-serif";
+    const tw = ctx.measureText(lbl).width;
+    if (bw > tw + 12) {
+      ctx.fillStyle = "#0b0f17";
+      ctx.fillText(lbl, vx1 + bw / 2 - tw / 2, botY + 20);
+    }
+  }
+
+  // Highlight selected fragment ONLY when Fragment Selection Mode is enabled
+  if (fragmentModeEnabled && selectedFrag) {
+    const svx1 = vx(selectedFrag.vapStart), svx2 = vx(selectedFrag.vapEnd);
+    ctx.fillStyle = "rgba(56, 189, 248, 0.28)";
+    ctx.fillRect(svx1, botY - 4, Math.max(4, svx2 - svx1), barH + 8);
+    ctx.strokeStyle = "#38bdf8";
+    ctx.lineWidth = 2.4;
+    ctx.strokeRect(svx1, botY - 4, Math.max(4, svx2 - svx1), barH + 8);
+
+    if (selectedFrag.origStart != null && selectedFrag.origEnd != null) {
+      const sox1 = ox(selectedFrag.origStart), sox2 = ox(selectedFrag.origEnd);
+      ctx.fillStyle = "rgba(52, 211, 153, 0.30)";
+      ctx.fillRect(sox1, topY - 4, Math.max(4, sox2 - sox1), barH + 8);
+      ctx.strokeStyle = "#34d399";
+      ctx.lineWidth = 2.4;
+      ctx.strokeRect(sox1, topY - 4, Math.max(4, sox2 - sox1), barH + 8);
+    }
+  }
+
+  // Live playhead cursors on BOTH bars + glowing connector line (synced in both directions!)
+  const tOrig = activeMode === "orig" ? (audioOrig.currentTime || 0) : mapVapToOrig(tVap);
+  const tVapVis = activeMode === "orig"
+    ? (mapOrigToVapNearest(tOrig, tVap) ?? tVap)
+    : tVap;
+  const vPos = vx(tVapVis);
+
+  ctx.strokeStyle = "#ffffff";
+  ctx.lineWidth = 2.6;
+  ctx.beginPath(); ctx.moveTo(vPos, botY - 6); ctx.lineTo(vPos, botY + barH + 6); ctx.stroke();
+
+  if (tOrig != null) {
+    const oPos = ox(tOrig);
+    ctx.strokeStyle = "#34d399";
+    ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.moveTo(oPos, topY - 6); ctx.lineTo(oPos, topY + barH + 6); ctx.stroke();
+
+    // Glowing thread connecting current original moment to current remediation moment
+    const midY = (topY + barH + botY) / 2;
+    ctx.strokeStyle = "#ffffffcc";
+    ctx.lineWidth = 1.8;
+    ctx.setLineDash([4, 3]);
+    ctx.beginPath();
+    ctx.moveTo(oPos, topY + barH);
+    ctx.bezierCurveTo(oPos, midY, vPos, midY, vPos, botY);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+}
+
+function drawMap2dView() {
+  if (!report || viewTab !== "map2d") return;
+  const ctx = map2dCanvas.getContext("2d");
+  const w = map2dCanvas.getBoundingClientRect().width;
+  const h = map2dCanvas.getBoundingClientRect().height;
+  const padL = 50, padR = 16, padT = 16, padB = 26;
+  const plotW = w - padL - padR, plotH = h - padT - padB;
+  const vapDur = Math.max(report.metadata.remediation.duration_sec, 1);
+  const origDur = Math.max(report.metadata.original.duration_sec, 1);
+  const xOf = (t) => padL + (t / vapDur) * plotW;
+  const yOf = (t) => padT + plotH - (t / origDur) * plotH;
+
+  ctx.clearRect(0, 0, w, h);
+  ctx.strokeStyle = "#1f2937"; ctx.lineWidth = 1;
+  ctx.fillStyle = "#8f9db5"; ctx.font = "10.5px ui-monospace, Consolas, monospace";
+  for (let t = 0; t <= vapDur; t += (vapDur > 360 ? 60 : 30)) {
+    const x = xOf(t);
+    ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + plotH); ctx.stroke();
+    ctx.fillText(fmtMMSS(t), x - 12, h - 7);
+  }
+  for (let t = 0; t <= origDur; t += 60) {
+    const y = yOf(t);
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + plotW, y); ctx.stroke();
+    ctx.fillText(fmtMMSS(t), 6, y + 4);
+  }
+  for (const seg of report.sample_alignment.segments) {
+    const col = seg.loop_group_id ? loopColors[seg.loop_group_id] : LINEAR_COLOR;
+    ctx.strokeStyle = col; ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(xOf(seg.vap_start_sec), yOf(seg.orig_start_sec));
+    ctx.lineTo(xOf(seg.vap_end_sec), yOf(seg.orig_end_sec));
+    ctx.stroke();
+  }
+  const tVap = audioVap.currentTime || 0;
+  ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.moveTo(xOf(tVap), padT); ctx.lineTo(xOf(tVap), padT + plotH); ctx.stroke();
+}
+
+function drawAll() {
+  drawAffectiveQuadrant();
+  drawRibbonView();
+  drawMap2dView();
+}
+
+function setFragmentSelection(
+  vapStart,
+  vapEnd,
+  label = null,
+  isManual = true,
+  explicitOrigStart = null,
+  explicitOrigEnd = null,
+) {
+  if (!report) return;
+  const v1 = Math.max(0, Math.min(vapStart, vapEnd));
+  const v2 = Math.min(report.metadata.remediation.duration_sec, Math.max(vapStart, vapEnd));
+  if (v2 - v1 < 0.8) return;
+
+  let origStart = explicitOrigStart;
+  let origEnd = explicitOrigEnd;
+  if (origStart == null || origEnd == null) {
+    origStart = mapVapToOrig(v1 + 0.15);
+    origEnd = mapVapToOrig(v2 - 0.15);
+    if (origStart != null && origEnd != null && origEnd < origStart) {
+      const seg = getSegAt(v1 + 0.15);
+      if (seg) { origStart = seg.orig_start_sec; origEnd = seg.orig_end_sec; }
+    }
+  }
+
+  manualFragmentLock = isManual;
+  selectedFrag = {
+    vapStart: v1,
+    vapEnd: v2,
+    origStart,
+    origEnd,
+    label: label || "Fragmento manual",
+    isManual,
+  };
+
+  // Micro-diagnosis of the selected fragment (chords + cuts inside)
+  const harm = report.meyerian_syntax.harmony;
+  const fragChords = (harm && harm.chords_vap ? harm.chords_vap : [])
+    .filter((c) => c.end_sec >= v1 && c.start_sec <= v2)
+    .map((c) => c.chord);
+  const uniqueChords = [...new Set(fragChords)].slice(0, 6).join(" → ") || "—";
+  const cutsInFrag = report.sample_alignment.abrupt_cuts.filter(
+    (c) => c.vap_time_sec >= v1 && c.vap_time_sec <= v2
+  ).length;
+
+  const modeTag = isManual ? "🔒 Fijado" : "🔄 Siguiendo reproducción";
+  document.getElementById("fragTitle").textContent =
+    `🔍 ${selectedFrag.label} (${fmtMMSS(v1)}–${fmtMMSS(v2)}) · ${modeTag}`;
+  document.getElementById("fragMeta").innerHTML =
+    `Corresponde a <strong>Original ${fmtMMSS(origStart)}–${fmtMMSS(origEnd)}</strong> · ` +
+    `Acordes detectados: <code>${uniqueChords}</code> · Cortes en este tramo: <strong>${cutsInFrag}</strong>`;
+
+  document.getElementById("btnPlayFragOrig").disabled = origStart == null || origEnd == null;
+  document.getElementById("btnPlayFragVap").disabled = false;
+  document.getElementById("btnClearFrag").disabled = !isManual;
+  document.getElementById("btnClearFrag").textContent = isManual
+    ? "🔄 Volver a seguimiento automático"
+    : "🔄 Siguiendo avance";
+  drawAll();
+}
+
+function clearFragmentSelection(resyncNow = false) {
+  selectedFrag = null;
+  fragmentPlayMode = null;
+  manualFragmentLock = false;
+  lastAutoSegId = null;
+  document.getElementById("fragTitle").textContent = "🔍 Selector de Fragmento (Modo Lupa A/B)";
+  document.getElementById("fragMeta").textContent =
+    "Las secciones se seleccionan automáticamente al avanzar. También podés arrastrar sobre la barra inferior para fijar un fragmento manual.";
+  document.getElementById("btnPlayFragOrig").disabled = true;
+  document.getElementById("btnPlayFragVap").disabled = true;
+  document.getElementById("btnClearFrag").disabled = true;
+  document.getElementById("btnClearFrag").textContent = "🔄 Siguiendo avance";
+  if (resyncNow && report) updateLiveUI();
+  else drawAll();
+}
+
+function playSelectedFragment(which) {
+  if (!selectedFrag) return;
+  audioVap.pause();
+  audioOrig.pause();
+  fragmentPlayMode = which;
+  if (which === "orig" && selectedFrag.origStart != null) {
+    activeMode = "orig";
+    audioOrig.currentTime = selectedFrag.origStart;
+    audioOrig.play();
+  } else {
+    activeMode = "vap";
+    audioVap.currentTime = selectedFrag.vapStart;
+    audioVap.play();
+  }
+  document.getElementById("btnPlay").textContent = "⏸ Pausar";
+  startLoop();
+}
+
+function updateLiveUI() {
+  if (!report) return;
+
+  // Enforce fragment end boundary (stop or loop!)
+  if (selectedFrag && fragmentPlayMode) {
+    const loopIt = document.getElementById("fragLoopChk").checked;
+    if (fragmentPlayMode === "vap" && audioVap.currentTime >= selectedFrag.vapEnd) {
+      if (loopIt) audioVap.currentTime = selectedFrag.vapStart;
+      else { audioVap.pause(); fragmentPlayMode = null; document.getElementById("btnPlay").textContent = "▶ Play Completo"; }
+    } else if (fragmentPlayMode === "orig" && selectedFrag.origEnd != null && audioOrig.currentTime >= selectedFrag.origEnd) {
+      if (loopIt) audioOrig.currentTime = selectedFrag.origStart;
+      else { audioOrig.pause(); fragmentPlayMode = null; document.getElementById("btnPlay").textContent = "▶ Play Completo"; }
+    }
+  }
+
+  const tVap = audioVap.currentTime || 0;
+  const tOrig = activeMode === "orig" ? (audioOrig.currentTime || 0) : mapVapToOrig(tVap);
+  const seg = getSegAt(tVap);
+  const cut = getNearbyCut(tVap);
+
+  // Auto-select the current section ONLY when Fragment Selection Mode is active
+  if (fragmentModeEnabled && !manualFragmentLock && !fragmentPlayMode && activeMode === "vap" && seg) {
+    if (seg.segment_id !== lastAutoSegId) {
+      lastAutoSegId = seg.segment_id;
+      setFragmentSelection(
+        seg.vap_start_sec,
+        seg.vap_end_sec,
+        seg.label,
+        false,
+        seg.orig_start_sec,
+        seg.orig_end_sec,
+      );
+    }
+  }
+
+  // Highlight active deviation in sidebar
+  document.querySelectorAll(".dev-item").forEach((el, idx) => {
+    const ct = parseFloat(el.dataset.time);
+    const isNear = Math.abs(tVap - ct) < 2.4 || idx === activeCutIndex;
+    el.classList.toggle("active", isNear);
+  });
+
+  document.getElementById("tVap").textContent = fmtMMSS(tVap);
+  document.getElementById("tOrig").textContent = fmtMMSS(tOrig);
+
+  const harm = report.meyerian_syntax.harmony;
+  document.getElementById("chordOrig").textContent = getChordAt(harm ? harm.chords_orig : null, tOrig);
+  document.getElementById("chordVap").textContent = getChordAt(harm ? harm.chords_vap : null, tVap);
+
+  const activeTime = activeMode === "orig" ? (audioOrig.currentTime || 0) : tVap;
+  const activeDur = activeMode === "orig"
+    ? report.metadata.original.duration_sec
+    : report.metadata.remediation.duration_sec;
+  if (!isScrubbing) {
+    seekSlider.max = activeDur.toFixed(1);
+    seekSlider.value = Math.min(activeDur, activeTime).toFixed(1);
+  }
+  document.getElementById("scrubCur").textContent = fmtMMSS(activeTime);
+  document.getElementById("scrubDur").textContent = fmtMMSS(activeDur);
+
+  const banner = document.getElementById("liveBanner");
+  const secEl = document.getElementById("liveSection");
+  const detEl = document.getElementById("liveDetail");
+  banner.classList.remove("alert-loop", "alert-skip");
+
+  if (fragmentPlayMode === "orig") {
+    secEl.textContent = `🔍 Escuchando fragmento aislado — ORIGINAL (${fmtMMSS(selectedFrag.origStart)}–${fmtMMSS(selectedFrag.origEnd)})`;
+    detEl.textContent = "Compará cómo resuelve y suena la versión original de City Pop en este tramo exacto.";
+  } else if (fragmentPlayMode === "vap") {
+    secEl.textContent = `🔍 Escuchando fragmento aislado — REMEDIACIÓN (${fmtMMSS(selectedFrag.vapStart)}–${fmtMMSS(selectedFrag.vapEnd)})`;
+    detEl.textContent = "Escuchando únicamente el fragmento seleccionado en la versión remediada.";
+  } else if (cut) {
+    const isLoop = cut.deviation_type === "loop_back";
+    banner.classList.add(isLoop ? "alert-loop" : "alert-skip");
+    secEl.textContent = isLoop
+      ? `↩ FRUSTRACIÓN POR BUCLE en ${fmtMMSS(cut.vap_time_sec)}`
+      : `↪ SALTO / OMISIÓN en ${fmtMMSS(cut.vap_time_sec)}`;
+    detEl.textContent = `Original ${fmtMMSS(cut.orig_jump_from_sec)} → ${fmtMMSS(cut.orig_jump_to_sec)} (${cut.jump_delta_sec > 0 ? "+" : ""}${cut.jump_delta_sec}s)`;
+  } else if (seg) {
+    secEl.textContent = seg.label || "Flujo lineal";
+    detEl.textContent = `Tramo original ${fmtMMSS(seg.orig_start_sec)}–${fmtMMSS(seg.orig_end_sec)} · Ratio tempo ${seg.local_tempo_ratio}`;
+  } else {
+    secEl.textContent = "Transición / Pausa atmosférica";
+    detEl.textContent = "Zona sin correspondencia directa con el original.";
+  }
+
+  // Update live Meyer/Gestalt theory highlight if open
+  if (theoryOpen) {
+    ["cardContinuation", "cardClosure", "cardFigureGround"].forEach((id) =>
+      document.getElementById(id).classList.remove("highlight")
+    );
+    const box = document.getElementById("theoryLiveBox");
+    if (cut) {
+      document.getElementById("cardContinuation").classList.add("highlight");
+      box.innerHTML = cut.deviation_type === "loop_back"
+        ? `<strong>Quiebre de Buena Continuación (Gestalt):</strong> La remediación vuelve a <code>Orig ${fmtMMSS(cut.orig_jump_to_sec)}</code>, frustrando la resolución esperada (Meyer, 1956).`
+        : `<strong>Elipsis narrativa:</strong> Omite <code>+${cut.jump_delta_sec}s</code> del original, alterando la progresión lineal del City Pop.`;
+    } else if (seg && seg.is_loop_instance) {
+      document.getElementById("cardClosure").classList.add("highlight");
+      box.innerHTML = `<strong>Estasis y Ley de Cierre:</strong> Repetición del bloque <strong>${seg.loop_group_id}</strong>. Al suspender el cierre armónico, la euforia se vuelve melancolía estática (<em>anemoia</em>).`;
+    } else {
+      document.getElementById("cardFigureGround").classList.add("highlight");
+      box.innerHTML = `<strong>Transformación Figura–Fondo:</strong> Contrastá la textura actual con el original (botón A/B o selector de fragmento) para oír cómo el medio (eco, filtro, tono) reconfigura el afecto.`;
+    }
+  }
+
+  drawAll();
+}
+
+function tick() {
+  updateLiveUI();
+  if (!audioVap.paused || !audioOrig.paused) rafId = requestAnimationFrame(tick);
+}
+
+function startLoop() {
+  if (rafId) cancelAnimationFrame(rafId);
+  rafId = requestAnimationFrame(tick);
+}
+
+function renderHumanGauges() {
+  const gt = report.global_transformations;
+  const tm = report.remediation_timbre_fx;
+  const ms = report.meyerian_syntax;
+  const sr = tm.spatial_reverb || {};
+
+  document.getElementById("varispeedBadge").textContent = gt.varispeed_coupled
+    ? "Cinta / Varispeed acoplado"
+    : "Edición digital independiente";
+
+  // Helper: norm in [-1, 1] -> bar from center (50%)
+  const mkGauge = (name, leftLbl, rightLbl, normVal, valText, color) => {
+    const clamped = Math.max(-1, Math.min(1, normVal));
+    const leftPct = clamped >= 0 ? 50 : 50 + clamped * 50;
+    const widthPct = Math.max(2, Math.abs(clamped) * 50);
+    return `
+      <div class="gauge-row">
+        <div class="gauge-name">${name}</div>
+        <div class="gauge-track-wrap">
+          <div class="gauge-poles"><span>${leftLbl}</span><span>${rightLbl}</span></div>
+          <div class="gauge-track">
+            <div class="gauge-center"></div>
+            <div class="gauge-fill" style="left:${leftPct}%; width:${widthPct}%; background:${color};"></div>
+          </div>
+        </div>
+        <div class="gauge-val">${valText}</div>
+      </div>`;
+  };
+
+  const rows = [
+    mkGauge("Velocidad", "Lento / Hipnótico", "Bailable / Rápido", gt.slowdown_percent / 25,
+      `${gt.slowdown_percent > 0 ? "+" : ""}${gt.slowdown_percent.toFixed(1)}%`, gt.slowdown_percent < 0 ? "#c084fc" : "#34d399"),
+    mkGauge("Voz y Tono", "Grave / Fantasmal", "Agudo / Brillante", gt.pitch_shift_semitones / 4,
+      `${gt.pitch_shift_semitones > 0 ? "+" : ""}${gt.pitch_shift_semitones.toFixed(2)} st`, gt.pitch_shift_semitones < 0 ? "#a855f7" : "#38bdf8"),
+    mkGauge("Textura / Medio", "VHS / Opaco", "Estudio HD", -tm.brightness_loss_ratio / 0.35,
+      `${tm.brightness_loss_ratio > 0 ? "-" : "+"}${Math.abs(tm.brightness_loss_ratio * 100).toFixed(0)}% brillo`, tm.brightness_loss_ratio > 0 ? "#f59e0b" : "#34d399"),
+    mkGauge("Espacio / Eco", "Seco / Cercano", "Mallsoft / Eco", (sr.added_reverb_delta_sec || 0) / 1.2,
+      `${(sr.added_reverb_delta_sec || 0) >= 0 ? "+" : ""}${(sr.added_reverb_delta_sec || 0).toFixed(2)} s RT60`, "#38bdf8"),
+    mkGauge("Estructura", "Bucle estático", "Flujo lineal", 1 - 2 * ms.loop_coverage_ratio,
+      `${(ms.loop_coverage_ratio * 100).toFixed(0)}% bucle`, ms.loop_coverage_ratio > 0.4 ? "#ef4444" : "#34d399"),
+  ];
+  document.getElementById("gaugeList").innerHTML = rows.join("");
+}
+
+function renderSemanticsBox() {
+  const ms = report.meyerian_syntax;
+  const harm = ms.harmony || {};
+  const voc = ms.vocal_semantics;
+  const sr = (report.remediation_timbre_fx && report.remediation_timbre_fx.spatial_reverb) || {};
+
+  const topO = (harm.top_chords_orig || []).slice(0, 4).join(", ") || "—";
+  const topV = (harm.top_chords_vap || []).slice(0, 4).join(", ") || "—";
+
+  const items = [
+    `<div class="sem-item">
+       <div class="sem-h">🎹 Sintaxis Armónica (Acordes 7ma)</div>
+       <div class="sem-b">
+         Ritmo armónico: <strong>${harm.harmonic_change_rate_orig_per_min || 0}</strong> → <strong>${harm.harmonic_change_rate_vap_per_min || 0}</strong> ac/min<br/>
+         Cortes pre-cadenciales (sin resolver): <strong>${harm.precadential_cuts_count || 0}</strong><br/>
+         Acordes frecuentes: <code>${topV}</code> (Orig: <code>${topO}</code>)
+       </div>
+     </div>`,
+    voc
+      ? `<div class="sem-item">
+           <div class="sem-h">🎤 Semántica y Despersonalización Vocal</div>
+           <div class="sem-b">
+             Altura vocal media: <strong>${voc.f0_median_orig_hz} Hz → ${voc.f0_median_vap_hz} Hz</strong> (${voc.vocal_pitch_shift_semitones > 0 ? "+" : ""}${voc.vocal_pitch_shift_semitones} st)<br/>
+             Oscurecimiento vocal: <strong>${(voc.vocal_darkening_ratio * 100).toFixed(0)}%</strong> · Fracturas a mitad de frase: <strong>${voc.vocal_mid_phrase_cuts_count}</strong><br/>
+             Índice de despersonalización: <strong>${(voc.vocal_depersonalization_index * 100).toFixed(0)}%</strong>
+           </div>
+         </div>`
+      : "",
+    `<div class="sem-item">
+       <div class="sem-h">🏛️ Espacialidad y Remediación del Medio</div>
+       <div class="sem-b">
+         Eco RT60 (batería): <strong>${sr.estimated_rt60_orig_sec || 0}s → ${sr.estimated_rt60_vap_sec || 0}s</strong> (${(sr.added_reverb_delta_sec || 0) >= 0 ? "+" : ""}${sr.added_reverb_delta_sec || 0}s)<br/>
+         Apertura estéreo: <strong>${((sr.stereo_width_orig || 0) * 100).toFixed(0)}% → ${((sr.stereo_width_vap || 0) * 100).toFixed(0)}%</strong>
+       </div>
+     </div>`,
+  ];
+  document.getElementById("semanticsBox").innerHTML = items.join("");
+}
+
+function updateABButtonUI() {
+  const btn = document.getElementById("btnAB");
+  if (activeMode === "orig") {
+    btn.classList.remove("orig-btn");
+    btn.classList.add("vap-btn");
+    btn.textContent = "⇄ Cambiar a RESAMPLE (mismo instante)";
+  } else {
+    btn.classList.remove("vap-btn");
+    btn.classList.add("orig-btn");
+    btn.textContent = "⇄ Cambiar a ORIGINAL (mismo instante)";
+  }
+}
+
+function toggleFragmentMode() {
+  fragmentModeEnabled = !fragmentModeEnabled;
+  const btn = document.getElementById("btnToggleFragMode");
+  const deck = document.getElementById("fragmentDeck");
+  const hint = document.getElementById("stageHint");
+  btn.classList.toggle("frag-on", fragmentModeEnabled);
+  btn.textContent = fragmentModeEnabled
+    ? "🔍 Selección de Fragmento: On"
+    : "🔍 Selección de Fragmento: Off";
+  deck.classList.toggle("open", fragmentModeEnabled);
+  hint.innerHTML = fragmentModeEnabled
+    ? "<strong>Modo Selección activo:</strong> arrastrá en la barra inferior para fijar un fragmento."
+    : "Hacé clic en cualquier punto para saltar · Tecla <code>B</code> alterna Original ↔ Resample.";
+
+  if (!fragmentModeEnabled) {
+    fragmentPlayMode = null;
+    selectedFrag = null;
+    manualFragmentLock = false;
+    lastAutoSegId = null;
+  } else {
+    manualFragmentLock = false;
+    lastAutoSegId = null;
+  }
+  updateLiveUI();
+}
+
+function togglePlay() {
+  const isPlayingAny = !audioVap.paused || !audioOrig.paused;
+  if (isPlayingAny) {
+    audioVap.pause();
+    audioOrig.pause();
+    fragmentPlayMode = null;
+    document.getElementById("btnPlay").textContent = "▶ Play Completo";
+    updateLiveUI();
+    return;
+  }
+
+  fragmentPlayMode = null;
+  manualFragmentLock = false;
+  lastAutoSegId = null;
+  if (activeMode === "orig") {
+    audioOrig.play();
+  } else {
+    audioVap.play();
+  }
+  document.getElementById("btnPlay").textContent = "⏸ Pausar";
+  startLoop();
+}
+
+function toggleAB() {
+  if (!report) return;
+  fragmentPlayMode = null;
+  const wasPlaying = !audioVap.paused || !audioOrig.paused;
+
+  if (activeMode === "vap") {
+    // Switch Resample -> Original at the EXACT mapped timestamp
+    const curVap = audioVap.currentTime || 0;
+    let tOrig = mapVapToOrig(curVap);
+    if (tOrig == null) {
+      // Fallback: nearest segment's original start
+      const segs = report.sample_alignment.segments;
+      if (!segs.length) return;
+      const nearest = segs.reduce((a, b) =>
+        Math.abs(b.vap_start_sec - curVap) < Math.abs(a.vap_start_sec - curVap) ? b : a
+      );
+      tOrig = nearest.orig_start_sec;
+    }
+    audioVap.pause();
+    audioOrig.currentTime = Math.max(0, Math.min(report.metadata.original.duration_sec, tOrig));
+    activeMode = "orig";
+    updateABButtonUI();
+    if (wasPlaying) {
+      audioOrig.play();
+      document.getElementById("btnPlay").textContent = "⏸ Pausar";
+      startLoop();
+    } else {
+      updateLiveUI();
+    }
+  } else {
+    // Switch Original -> Resample at the EXACT mapped timestamp (nearest to last vap position!)
+    const curOrig = audioOrig.currentTime || 0;
+    const prevVap = audioVap.currentTime || 0;
+    let tVap = mapOrigToVapNearest(curOrig, prevVap);
+    if (tVap == null) tVap = prevVap;
+    audioOrig.pause();
+    audioVap.currentTime = Math.max(0, Math.min(report.metadata.remediation.duration_sec, tVap));
+    activeMode = "vap";
+    manualFragmentLock = false;
+    lastAutoSegId = null;
+    updateABButtonUI();
+    if (wasPlaying) {
+      audioVap.play();
+      document.getElementById("btnPlay").textContent = "⏸ Pausar";
+      startLoop();
+    } else {
+      updateLiveUI();
+    }
+  }
+}
+
+function nudgeTime(deltaSec) {
+  if (!report) return;
+  fragmentPlayMode = null;
+  manualFragmentLock = false;
+  lastAutoSegId = null;
+  activeCutIndex = -1;
+  if (activeMode === "orig") {
+    audioOrig.currentTime = Math.max(0, Math.min(report.metadata.original.duration_sec, (audioOrig.currentTime || 0) + deltaSec));
+  } else {
+    audioVap.currentTime = Math.max(0, Math.min(report.metadata.remediation.duration_sec, (audioVap.currentTime || 0) + deltaSec));
+  }
+  updateLiveUI();
+}
+
+function jumpToCut(vapTimeSec, cutIdx = -1) {
+  fragmentPlayMode = null;
+  manualFragmentLock = false;
+  lastAutoSegId = null;
+  activeCutIndex = cutIdx;
+  if (activeMode === "orig") {
+    audioOrig.pause();
+    activeMode = "vap";
+    updateABButtonUI();
+  }
+  audioVap.currentTime = Math.max(0, vapTimeSec - 2.0);
+  if (audioVap.paused) {
+    audioVap.play();
+    document.getElementById("btnPlay").textContent = "⏸ Pausar";
+    startLoop();
+  } else {
+    updateLiveUI();
+  }
+  const activeEl = document.querySelectorAll(".dev-item")[cutIdx];
+  if (activeEl) activeEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function jumpRelativeCut(dir) {
+  if (!report || !report.sample_alignment.abrupt_cuts.length) return;
+  const cuts = report.sample_alignment.abrupt_cuts;
+  const t = audioVap.currentTime || 0;
+  let nextIdx;
+
+  // If we are still near the last jumped cut, step deterministically to the next/prev index
+  if (
+    activeCutIndex >= 0 &&
+    activeCutIndex < cuts.length &&
+    Math.abs(t - Math.max(0, cuts[activeCutIndex].vap_time_sec - 2.0)) < 4.0
+  ) {
+    nextIdx = (activeCutIndex + dir + cuts.length) % cuts.length;
+  } else if (dir > 0) {
+    nextIdx = cuts.findIndex((c) => c.vap_time_sec > t + 2.2);
+    if (nextIdx === -1) nextIdx = 0;
+  } else {
+    nextIdx = -1;
+    for (let i = cuts.length - 1; i >= 0; i--) {
+      if (cuts[i].vap_time_sec < t - 2.5) { nextIdx = i; break; }
+    }
+    if (nextIdx === -1) nextIdx = cuts.length - 1;
+  }
+  jumpToCut(cuts[nextIdx].vap_time_sec, nextIdx);
+}
+
+function mapOrigToVapNearest(tOrig, refVapSec = 0) {
+  if (!report) return null;
+  const candidates = [];
+  for (const s of report.sample_alignment.segments) {
+    if (tOrig >= s.orig_start_sec && tOrig <= s.orig_end_sec) {
+      const span = Math.max(s.orig_end_sec - s.orig_start_sec, 0.001);
+      const frac = (tOrig - s.orig_start_sec) / span;
+      candidates.push(s.vap_start_sec + frac * (s.vap_end_sec - s.vap_start_sec));
+    }
+  }
+  if (!candidates.length) return null;
+  return candidates.reduce((best, c) =>
+    Math.abs(c - refVapSec) < Math.abs(best - refVapSec) ? c : best
+  );
+}
+
+function mapOrigToVap(tOrig) {
+  return mapOrigToVapNearest(tOrig, audioVap.currentTime || 0);
+}
+
+function canvasOrigTimeFromEvent(ev, canvas) {
+  const rect = canvas.getBoundingClientRect();
+  const padL = 22, padR = 22;
+  const frac = Math.max(0, Math.min(1, (ev.clientX - rect.left - padL) / (rect.width - padL - padR)));
+  return frac * report.metadata.original.duration_sec;
+}
+
+function canvasVapTimeFromEvent(ev, canvas) {
+  const rect = canvas.getBoundingClientRect();
+  const padL = viewTab === "ribbon" ? 22 : 50;
+  const padR = viewTab === "ribbon" ? 22 : 16;
+  const frac = Math.max(0, Math.min(1, (ev.clientX - rect.left - padL) / (rect.width - padL - padR)));
+  return frac * report.metadata.remediation.duration_sec;
+}
+
+async function loadPair(pairId) {
+  audioVap.pause(); audioOrig.pause();
+  activeMode = "vap"; fragmentPlayMode = null; activeCutIndex = -1;
+  clearFragmentSelection(false);
+  document.getElementById("btnPlay").textContent = "▶ Play Completo";
+  updateABButtonUI();
+
+  const res = await fetch(`./data/reports/${encodeURIComponent(pairId)}.json`);
+  report = await res.json();
+
+  loopColors = {};
+  report.meyerian_syntax.detected_loops.forEach((lg, idx) => {
+    loopColors[lg.loop_group_id] = PALETTE[idx % PALETTE.length];
+  });
+
+  audioVap.src = STATIC_AUDIO_MAP[pairId].remediation;
+  audioOrig.src = STATIC_AUDIO_MAP[pairId].original;
+
+  document.getElementById("pairSubtitle").textContent =
+    `${report.metadata.original.title} → ${report.metadata.remediation.title}`;
+  document.getElementById("regimePill").textContent =
+    (report.affective_space && report.affective_space.regime_label) || "Remediación";
+
+  renderHumanGauges();
+  renderSemanticsBox();
+
+  const cuts = report.sample_alignment.abrupt_cuts;
+  document.getElementById("cutCount").textContent = `${cuts.length} eventos`;
+  document.getElementById("devList").innerHTML = cuts.length
+    ? cuts.map((c, idx) => {
+        const isLoop = c.deviation_type === "loop_back";
+        return `
+          <div class="dev-item ${isLoop ? "" : "skip"}" data-time="${c.vap_time_sec}" onclick="jumpToCut(${c.vap_time_sec}, ${idx})">
+            <div class="dev-top">
+              <span>#${idx + 1} · ${fmtMMSS(c.vap_time_sec)}</span>
+              <span class="badge ${isLoop ? "loop" : "skip"}">${isLoop ? "↩ Bucle" : "↪ Salto"}</span>
+            </div>
+            <div class="dev-sub">Orig ${fmtMMSS(c.orig_jump_from_sec)} → ${fmtMMSS(c.orig_jump_to_sec)} (${c.jump_delta_sec > 0 ? "+" : ""}${c.jump_delta_sec}s)</div>
+          </div>`;
+      }).join("")
+    : `<div style="color:var(--muted);font-size:0.8rem;">Sin cortes abruptos detectados.</div>`;
+
+  resizeCanvases();
+  updateLiveUI();
+}
+
+async function init() {
+  const res = await fetch("./data/pairs.json");
+  pairsList = await res.json();
+  const sel = document.getElementById("pairSelect");
+  sel.innerHTML = pairsList.map((p) => `<option value="${p}">${p}</option>`).join("");
+  sel.addEventListener("change", () => loadPair(sel.value));
+
+  document.getElementById("btnTheory").addEventListener("click", () => {
+    theoryOpen = !theoryOpen;
+    document.getElementById("theoryPanel").classList.toggle("open", theoryOpen);
+    const btn = document.getElementById("btnTheory");
+    btn.classList.toggle("active", theoryOpen);
+    btn.textContent = theoryOpen ? "📘 Marco Teórico: Meyer & Gestalt (On)" : "📘 Marco Teórico: Meyer & Gestalt (Off)";
+    updateLiveUI();
+  });
+
+  document.getElementById("tabRibbon").addEventListener("click", () => {
+    viewTab = "ribbon";
+    document.getElementById("tabRibbon").classList.add("active");
+    document.getElementById("tabMap2d").classList.remove("active");
+    ribbonCanvas.style.display = "block";
+    map2dCanvas.style.display = "none";
+    resizeCanvases();
+  });
+  document.getElementById("tabMap2d").addEventListener("click", () => {
+    viewTab = "map2d";
+    document.getElementById("tabMap2d").classList.add("active");
+    document.getElementById("tabRibbon").classList.remove("active");
+    ribbonCanvas.style.display = "none";
+    map2dCanvas.style.display = "block";
+    resizeCanvases();
+  });
+
+  document.getElementById("btnToggleFragMode").addEventListener("click", toggleFragmentMode);
+
+  // Drag-to-select fragment (only when enabled) OR clean seek click on Ribbon canvas
+  ribbonCanvas.addEventListener("pointerdown", (e) => {
+    if (!report) return;
+    const rect = ribbonCanvas.getBoundingClientRect();
+    const relY = e.clientY - rect.top;
+    dragStartedOnTopBar = relY <= 85;
+    if (dragStartedOnTopBar) {
+      const tOrig = canvasOrigTimeFromEvent(e, ribbonCanvas);
+      const mappedVap = mapOrigToVap(tOrig);
+      if (mappedVap != null) {
+        fragmentPlayMode = null;
+        manualFragmentLock = false;
+        lastAutoSegId = null;
+        activeCutIndex = -1;
+        audioVap.currentTime = mappedVap;
+        if (activeMode === "orig") audioOrig.currentTime = tOrig;
+        updateLiveUI();
+      }
+      return;
+    }
+    if (!fragmentModeEnabled) {
+      fragmentPlayMode = null;
+      activeCutIndex = -1;
+      audioVap.currentTime = canvasVapTimeFromEvent(e, ribbonCanvas);
+      if (activeMode === "orig") {
+        const mappedO = mapVapToOrig(audioVap.currentTime);
+        if (mappedO != null) audioOrig.currentTime = mappedO;
+      }
+      updateLiveUI();
+      return;
+    }
+    isDraggingFrag = true;
+    dragStartVap = canvasVapTimeFromEvent(e, ribbonCanvas);
+  });
+  ribbonCanvas.addEventListener("pointermove", (e) => {
+    if (!isDraggingFrag || dragStartVap == null) return;
+    const cur = canvasVapTimeFromEvent(e, ribbonCanvas);
+    if (Math.abs(cur - dragStartVap) >= 1.5) {
+      setFragmentSelection(dragStartVap, cur, "Selección manual", true);
+    }
+  });
+  window.addEventListener("pointerup", (e) => {
+    if (!isDraggingFrag) return;
+    isDraggingFrag = false;
+    const endVap = canvasVapTimeFromEvent(e, ribbonCanvas);
+    if (Math.abs(endVap - dragStartVap) < 1.5) {
+      // Single click: seek + auto-follow the clicked section!
+      fragmentPlayMode = null;
+      manualFragmentLock = false;
+      lastAutoSegId = null;
+      activeCutIndex = -1;
+      audioVap.currentTime = endVap;
+      updateLiveUI();
+    } else if (selectedFrag) {
+      // Finished dragging a manual slice: move playhead cleanly to slice start
+      audioVap.currentTime = selectedFrag.vapStart;
+      updateLiveUI();
+    }
+    dragStartVap = null;
+  });
+
+  map2dCanvas.addEventListener("click", (e) => {
+    if (!report) return;
+    fragmentPlayMode = null;
+    manualFragmentLock = false;
+    lastAutoSegId = null;
+    activeCutIndex = -1;
+    audioVap.currentTime = canvasVapTimeFromEvent(e, map2dCanvas);
+    updateLiveUI();
+  });
+
+  document.getElementById("btnPlayFragOrig").addEventListener("click", () => playSelectedFragment("orig"));
+  document.getElementById("btnPlayFragVap").addEventListener("click", () => playSelectedFragment("vap"));
+  document.getElementById("btnClearFrag").addEventListener("click", () => clearFragmentSelection(true));
+
+  document.getElementById("btnPlay").addEventListener("click", togglePlay);
+  document.getElementById("btnBack5").addEventListener("click", () => nudgeTime(-5));
+  document.getElementById("btnFwd5").addEventListener("click", () => nudgeTime(5));
+  document.getElementById("btnAB").addEventListener("click", toggleAB);
+  document.getElementById("btnPrevCut").addEventListener("click", () => jumpRelativeCut(-1));
+  document.getElementById("btnNextCut").addEventListener("click", () => jumpRelativeCut(1));
+
+  seekSlider.addEventListener("pointerdown", () => { isScrubbing = true; });
+  seekSlider.addEventListener("pointerup", () => { isScrubbing = false; });
+  seekSlider.addEventListener("change", () => { isScrubbing = false; });
+  seekSlider.addEventListener("input", () => {
+    if (!report) return;
+    fragmentPlayMode = null;
+    manualFragmentLock = false;
+    lastAutoSegId = null;
+    const val = parseFloat(seekSlider.value);
+    if (activeMode === "orig") audioOrig.currentTime = val;
+    else audioVap.currentTime = val;
+    updateLiveUI();
+  });
+
+  window.addEventListener("resize", resizeCanvases);
+  window.addEventListener("keydown", (e) => {
+    if (e.target.tagName === "SELECT" || e.target.tagName === "INPUT") return;
+    if (e.code === "Space") { e.preventDefault(); togglePlay(); }
+    if (e.code === "ArrowLeft") { e.preventDefault(); nudgeTime(-5); }
+    if (e.code === "ArrowRight") { e.preventDefault(); nudgeTime(5); }
+    if (e.key.toLowerCase() === "b") { e.preventDefault(); toggleAB(); }
+    if (e.key.toLowerCase() === "t") { e.preventDefault(); document.getElementById("btnTheory").click(); }
+  });
+
+  if (pairsList.length) {
+    const initial = new URLSearchParams(window.location.search).get("pair") || pairsList[0];
+    sel.value = pairsList.includes(initial) ? initial : pairsList[0];
+    await loadPair(sel.value);
+  }
+}
+init();
+</script>
+</body>
+</html>

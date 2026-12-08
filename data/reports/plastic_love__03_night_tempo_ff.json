@@ -1,0 +1,1042 @@
+{
+  "schema_version": "2.0.0",
+  "pair_id": "plastic_love__03_night_tempo_ff",
+  "metadata": {
+    "original": {
+      "path": "./data/audio/01_Mariya_Takeuchi_Plastic_Love_Original.mp3",
+      "title": "01_Mariya_Takeuchi_Plastic_Love_Original",
+      "artist": "Unknown",
+      "year": null,
+      "subgenre_tag": null,
+      "duration_sec": 308.6,
+      "sample_rate": 44100,
+      "sha256": "dbab2b654d6037c4"
+    },
+    "remediation": {
+      "path": "./data/audio/03_Night_Tempo_Plastic_Love_100_Pure_Remastered.mp3",
+      "title": "03_Night_Tempo_Plastic_Love_100_Pure_Remastered",
+      "artist": "Unknown",
+      "year": null,
+      "subgenre_tag": null,
+      "duration_sec": 268.92,
+      "sample_rate": 44100,
+      "sha256": "52abc10d53a6b6eb"
+    }
+  },
+  "global_transformations": {
+    "tempo_original_bpm": 103.36,
+    "tempo_remediation_bpm": 117.45,
+    "tempo_ratio": 1.169,
+    "slowdown_percent": 16.9,
+    "pitch_shift_semitones": 2.039,
+    "pitch_shift_cents": 203.9,
+    "expected_varispeed_cents": 270.3,
+    "varispeed_coupled": false,
+    "key_original": "G major",
+    "key_remediation": "E major",
+    "used_stems": true
+  },
+  "sample_alignment": {
+    "method_primary": "cqt_cens_subsequence_dtw",
+    "mean_alignment_confidence": 0.968,
+    "original_coverage_ratio": 0.346,
+    "remediation_matched_ratio": 1.0,
+    "segments": [
+      {
+        "segment_id": 1,
+        "vap_start_sec": 0.0,
+        "vap_end_sec": 10.03,
+        "orig_start_sec": 23.59,
+        "orig_end_sec": 31.3,
+        "local_tempo_ratio": 1.0,
+        "confidence": 0.972,
+        "is_loop_instance": true,
+        "loop_group_id": "L1",
+        "label": "Bucle L1: Orig 0:26–0:31 (×9)"
+      },
+      {
+        "segment_id": 2,
+        "vap_start_sec": 5.02,
+        "vap_end_sec": 15.05,
+        "orig_start_sec": 249.1,
+        "orig_end_sec": 259.88,
+        "local_tempo_ratio": 1.182,
+        "confidence": 0.976,
+        "is_loop_instance": true,
+        "loop_group_id": "L2",
+        "label": "Bucle L2: Orig 4:14–4:18 (×13)"
+      },
+      {
+        "segment_id": 3,
+        "vap_start_sec": 10.03,
+        "vap_end_sec": 20.06,
+        "orig_start_sec": 24.06,
+        "orig_end_sec": 35.57,
+        "local_tempo_ratio": 1.19,
+        "confidence": 0.974,
+        "is_loop_instance": true,
+        "loop_group_id": "L1",
+        "label": "Bucle L1: Orig 0:26–0:31 (×9)"
+      },
+      {
+        "segment_id": 4,
+        "vap_start_sec": 15.05,
+        "vap_end_sec": 25.08,
+        "orig_start_sec": 21.36,
+        "orig_end_sec": 31.21,
+        "local_tempo_ratio": 1.224,
+        "confidence": 0.969,
+        "is_loop_instance": true,
+        "loop_group_id": "L1",
+        "label": "Bucle L1: Orig 0:26–0:31 (×9)"
+      },
+      {
+        "segment_id": 5,
+        "vap_start_sec": 20.06,
+        "vap_end_sec": 30.09,
+        "orig_start_sec": 248.64,
+        "orig_end_sec": 258.02,
+        "local_tempo_ratio": 1.173,
+        "confidence": 0.975,
+        "is_loop_instance": true,
+        "loop_group_id": "L2",
+        "label": "Bucle L2: Orig 4:14–4:18 (×13)"
+      },
+      {
+        "segment_id": 6,
+        "vap_start_sec": 25.08,
+        "vap_end_sec": 35.11,
+        "orig_start_sec": 22.94,
+        "orig_end_sec": 33.81,
+        "local_tempo_ratio": 1.163,
+        "confidence": 0.976,
+        "is_loop_instance": true,
+        "loop_group_id": "L1",
+        "label": "Bucle L1: Orig 0:26–0:31 (×9)"
+      },
+      {
+        "segment_id": 7,
+        "vap_start_sec": 30.09,
+        "vap_end_sec": 40.12,
+        "orig_start_sec": 249.85,
+        "orig_end_sec": 260.25,
+        "local_tempo_ratio": 1.197,
+        "confidence": 0.97,
+        "is_loop_instance": true,
+        "loop_group_id": "L2",
+        "label": "Bucle L2: Orig 4:14–4:18 (×13)"
+      },
+      {
+        "segment_id": 8,
+        "vap_start_sec": 35.11,
+        "vap_end_sec": 45.14,
+        "orig_start_sec": 25.26,
+        "orig_end_sec": 36.32,
+        "local_tempo_ratio": 1.179,
+        "confidence": 0.972,
+        "is_loop_instance": true,
+        "loop_group_id": "L1",
+        "label": "Bucle L1: Orig 0:26–0:31 (×9)"
+      },
+      {
+        "segment_id": 9,
+        "vap_start_sec": 40.12,
+        "vap_end_sec": 50.16,
+        "orig_start_sec": 261.64,
+        "orig_end_sec": 271.39,
+        "local_tempo_ratio": 1.195,
+        "confidence": 0.971,
+        "is_loop_instance": true,
+        "loop_group_id": "L3",
+        "label": "Bucle L3: Orig 4:22–4:33 (×12)"
+      },
+      {
+        "segment_id": 10,
+        "vap_start_sec": 45.14,
+        "vap_end_sec": 55.17,
+        "orig_start_sec": 249.1,
+        "orig_end_sec": 260.06,
+        "local_tempo_ratio": 1.184,
+        "confidence": 0.973,
+        "is_loop_instance": true,
+        "loop_group_id": "L2",
+        "label": "Bucle L2: Orig 4:14–4:18 (×13)"
+      },
+      {
+        "segment_id": 11,
+        "vap_start_sec": 50.16,
+        "vap_end_sec": 60.19,
+        "orig_start_sec": 263.96,
+        "orig_end_sec": 275.76,
+        "local_tempo_ratio": 1.093,
+        "confidence": 0.972,
+        "is_loop_instance": true,
+        "loop_group_id": "L3",
+        "label": "Bucle L3: Orig 4:22–4:33 (×12)"
+      },
+      {
+        "segment_id": 12,
+        "vap_start_sec": 55.17,
+        "vap_end_sec": 65.2,
+        "orig_start_sec": 251.52,
+        "orig_end_sec": 261.83,
+        "local_tempo_ratio": 1.26,
+        "confidence": 0.962,
+        "is_loop_instance": true,
+        "loop_group_id": "L2",
+        "label": "Bucle L2: Orig 4:14–4:18 (×13)"
+      },
+      {
+        "segment_id": 13,
+        "vap_start_sec": 60.19,
+        "vap_end_sec": 70.22,
+        "orig_start_sec": 84.33,
+        "orig_end_sec": 93.07,
+        "local_tempo_ratio": 1.151,
+        "confidence": 0.968,
+        "is_loop_instance": false,
+        "loop_group_id": null,
+        "label": "Flujo lineal"
+      },
+      {
+        "segment_id": 14,
+        "vap_start_sec": 65.2,
+        "vap_end_sec": 75.23,
+        "orig_start_sec": 263.04,
+        "orig_end_sec": 273.81,
+        "local_tempo_ratio": 1.156,
+        "confidence": 0.973,
+        "is_loop_instance": true,
+        "loop_group_id": "L3",
+        "label": "Bucle L3: Orig 4:22–4:33 (×12)"
+      },
+      {
+        "segment_id": 15,
+        "vap_start_sec": 70.22,
+        "vap_end_sec": 85.26,
+        "orig_start_sec": 261.09,
+        "orig_end_sec": 276.69,
+        "local_tempo_ratio": 1.199,
+        "confidence": 0.97,
+        "is_loop_instance": true,
+        "loop_group_id": "L3",
+        "label": "Bucle L3: Orig 4:22–4:33 (×12)"
+      },
+      {
+        "segment_id": 16,
+        "vap_start_sec": 80.25,
+        "vap_end_sec": 95.29,
+        "orig_start_sec": 263.31,
+        "orig_end_sec": 279.94,
+        "local_tempo_ratio": 1.24,
+        "confidence": 0.965,
+        "is_loop_instance": true,
+        "loop_group_id": "L3",
+        "label": "Bucle L3: Orig 4:22–4:33 (×12)"
+      },
+      {
+        "segment_id": 17,
+        "vap_start_sec": 90.28,
+        "vap_end_sec": 100.31,
+        "orig_start_sec": 108.86,
+        "orig_end_sec": 120.28,
+        "local_tempo_ratio": 1.219,
+        "confidence": 0.952,
+        "is_loop_instance": true,
+        "loop_group_id": "L4",
+        "label": "Bucle L4: Orig 1:49–1:56 (×2)"
+      },
+      {
+        "segment_id": 18,
+        "vap_start_sec": 95.29,
+        "vap_end_sec": 110.34,
+        "orig_start_sec": 260.71,
+        "orig_end_sec": 276.87,
+        "local_tempo_ratio": 1.196,
+        "confidence": 0.965,
+        "is_loop_instance": true,
+        "loop_group_id": "L3",
+        "label": "Bucle L3: Orig 4:22–4:33 (×12)"
+      },
+      {
+        "segment_id": 19,
+        "vap_start_sec": 105.33,
+        "vap_end_sec": 120.37,
+        "orig_start_sec": 263.22,
+        "orig_end_sec": 279.66,
+        "local_tempo_ratio": 1.176,
+        "confidence": 0.973,
+        "is_loop_instance": true,
+        "loop_group_id": "L3",
+        "label": "Bucle L3: Orig 4:22–4:33 (×12)"
+      },
+      {
+        "segment_id": 20,
+        "vap_start_sec": 115.36,
+        "vap_end_sec": 125.39,
+        "orig_start_sec": 266.1,
+        "orig_end_sec": 270.84,
+        "local_tempo_ratio": 0.525,
+        "confidence": 0.956,
+        "is_loop_instance": true,
+        "loop_group_id": "L3",
+        "label": "Bucle L3: Orig 4:22–4:33 (×12)"
+      },
+      {
+        "segment_id": 21,
+        "vap_start_sec": 120.37,
+        "vap_end_sec": 145.45,
+        "orig_start_sec": 149.07,
+        "orig_end_sec": 172.85,
+        "local_tempo_ratio": 1.187,
+        "confidence": 0.963,
+        "is_loop_instance": false,
+        "loop_group_id": null,
+        "label": "Flujo lineal"
+      },
+      {
+        "segment_id": 22,
+        "vap_start_sec": 140.43,
+        "vap_end_sec": 150.47,
+        "orig_start_sec": 213.62,
+        "orig_end_sec": 224.21,
+        "local_tempo_ratio": 1.227,
+        "confidence": 0.958,
+        "is_loop_instance": false,
+        "loop_group_id": null,
+        "label": "Flujo lineal"
+      },
+      {
+        "segment_id": 23,
+        "vap_start_sec": 145.45,
+        "vap_end_sec": 155.48,
+        "orig_start_sec": 256.35,
+        "orig_end_sec": 267.31,
+        "local_tempo_ratio": 1.167,
+        "confidence": 0.975,
+        "is_loop_instance": true,
+        "loop_group_id": "L3",
+        "label": "Bucle L3: Orig 4:22–4:33 (×12)"
+      },
+      {
+        "segment_id": 24,
+        "vap_start_sec": 150.47,
+        "vap_end_sec": 160.5,
+        "orig_start_sec": 23.68,
+        "orig_end_sec": 31.21,
+        "local_tempo_ratio": 1.039,
+        "confidence": 0.971,
+        "is_loop_instance": true,
+        "loop_group_id": "L1",
+        "label": "Bucle L1: Orig 0:26–0:31 (×9)"
+      },
+      {
+        "segment_id": 25,
+        "vap_start_sec": 155.48,
+        "vap_end_sec": 170.53,
+        "orig_start_sec": 249.2,
+        "orig_end_sec": 266.38,
+        "local_tempo_ratio": 1.167,
+        "confidence": 0.97,
+        "is_loop_instance": true,
+        "loop_group_id": "L2",
+        "label": "Bucle L2: Orig 4:14–4:18 (×13)"
+      },
+      {
+        "segment_id": 26,
+        "vap_start_sec": 165.51,
+        "vap_end_sec": 175.54,
+        "orig_start_sec": 108.02,
+        "orig_end_sec": 115.73,
+        "local_tempo_ratio": 1.013,
+        "confidence": 0.951,
+        "is_loop_instance": true,
+        "loop_group_id": "L4",
+        "label": "Bucle L4: Orig 1:49–1:56 (×2)"
+      },
+      {
+        "segment_id": 27,
+        "vap_start_sec": 170.53,
+        "vap_end_sec": 180.56,
+        "orig_start_sec": 260.25,
+        "orig_end_sec": 269.07,
+        "local_tempo_ratio": 1.054,
+        "confidence": 0.956,
+        "is_loop_instance": true,
+        "loop_group_id": "L3",
+        "label": "Bucle L3: Orig 4:22–4:33 (×12)"
+      },
+      {
+        "segment_id": 28,
+        "vap_start_sec": 175.54,
+        "vap_end_sec": 190.59,
+        "orig_start_sec": 254.12,
+        "orig_end_sec": 270.37,
+        "local_tempo_ratio": 1.194,
+        "confidence": 0.972,
+        "is_loop_instance": true,
+        "loop_group_id": "L3",
+        "label": "Bucle L3: Orig 4:22–4:33 (×12)"
+      },
+      {
+        "segment_id": 29,
+        "vap_start_sec": 185.57,
+        "vap_end_sec": 195.6,
+        "orig_start_sec": 25.91,
+        "orig_end_sec": 36.32,
+        "local_tempo_ratio": 1.169,
+        "confidence": 0.966,
+        "is_loop_instance": true,
+        "loop_group_id": "L1",
+        "label": "Bucle L1: Orig 0:26–0:31 (×9)"
+      },
+      {
+        "segment_id": 30,
+        "vap_start_sec": 190.59,
+        "vap_end_sec": 200.62,
+        "orig_start_sec": 263.31,
+        "orig_end_sec": 270.84,
+        "local_tempo_ratio": 0.911,
+        "confidence": 0.958,
+        "is_loop_instance": true,
+        "loop_group_id": "L3",
+        "label": "Bucle L3: Orig 4:22–4:33 (×12)"
+      },
+      {
+        "segment_id": 31,
+        "vap_start_sec": 195.6,
+        "vap_end_sec": 205.64,
+        "orig_start_sec": 238.14,
+        "orig_end_sec": 243.44,
+        "local_tempo_ratio": 0.506,
+        "confidence": 0.952,
+        "is_loop_instance": false,
+        "loop_group_id": null,
+        "label": "Flujo lineal"
+      },
+      {
+        "segment_id": 32,
+        "vap_start_sec": 200.62,
+        "vap_end_sec": 210.65,
+        "orig_start_sec": 270.09,
+        "orig_end_sec": 278.45,
+        "local_tempo_ratio": 1.0,
+        "confidence": 0.966,
+        "is_loop_instance": false,
+        "loop_group_id": null,
+        "label": "Flujo lineal"
+      },
+      {
+        "segment_id": 33,
+        "vap_start_sec": 205.64,
+        "vap_end_sec": 215.67,
+        "orig_start_sec": 23.5,
+        "orig_end_sec": 33.81,
+        "local_tempo_ratio": 1.125,
+        "confidence": 0.973,
+        "is_loop_instance": true,
+        "loop_group_id": "L1",
+        "label": "Bucle L1: Orig 0:26–0:31 (×9)"
+      },
+      {
+        "segment_id": 34,
+        "vap_start_sec": 210.65,
+        "vap_end_sec": 225.7,
+        "orig_start_sec": 251.15,
+        "orig_end_sec": 267.49,
+        "local_tempo_ratio": 1.19,
+        "confidence": 0.972,
+        "is_loop_instance": true,
+        "loop_group_id": "L2",
+        "label": "Bucle L2: Orig 4:14–4:18 (×13)"
+      },
+      {
+        "segment_id": 35,
+        "vap_start_sec": 220.68,
+        "vap_end_sec": 230.71,
+        "orig_start_sec": 254.12,
+        "orig_end_sec": 264.34,
+        "local_tempo_ratio": 1.169,
+        "confidence": 0.973,
+        "is_loop_instance": true,
+        "loop_group_id": "L2",
+        "label": "Bucle L2: Orig 4:14–4:18 (×13)"
+      },
+      {
+        "segment_id": 36,
+        "vap_start_sec": 225.7,
+        "vap_end_sec": 235.73,
+        "orig_start_sec": 249.57,
+        "orig_end_sec": 260.25,
+        "local_tempo_ratio": 1.125,
+        "confidence": 0.976,
+        "is_loop_instance": true,
+        "loop_group_id": "L2",
+        "label": "Bucle L2: Orig 4:14–4:18 (×13)"
+      },
+      {
+        "segment_id": 37,
+        "vap_start_sec": 230.71,
+        "vap_end_sec": 240.74,
+        "orig_start_sec": 25.26,
+        "orig_end_sec": 36.13,
+        "local_tempo_ratio": 1.169,
+        "confidence": 0.968,
+        "is_loop_instance": true,
+        "loop_group_id": "L1",
+        "label": "Bucle L1: Orig 0:26–0:31 (×9)"
+      },
+      {
+        "segment_id": 38,
+        "vap_start_sec": 235.73,
+        "vap_end_sec": 245.76,
+        "orig_start_sec": 251.98,
+        "orig_end_sec": 261.92,
+        "local_tempo_ratio": 1.253,
+        "confidence": 0.97,
+        "is_loop_instance": true,
+        "loop_group_id": "L2",
+        "label": "Bucle L2: Orig 4:14–4:18 (×13)"
+      },
+      {
+        "segment_id": 39,
+        "vap_start_sec": 240.74,
+        "vap_end_sec": 255.79,
+        "orig_start_sec": 249.2,
+        "orig_end_sec": 264.34,
+        "local_tempo_ratio": 1.121,
+        "confidence": 0.973,
+        "is_loop_instance": true,
+        "loop_group_id": "L2",
+        "label": "Bucle L2: Orig 4:14–4:18 (×13)"
+      },
+      {
+        "segment_id": 40,
+        "vap_start_sec": 250.78,
+        "vap_end_sec": 260.81,
+        "orig_start_sec": 251.52,
+        "orig_end_sec": 261.74,
+        "local_tempo_ratio": 1.187,
+        "confidence": 0.968,
+        "is_loop_instance": true,
+        "loop_group_id": "L2",
+        "label": "Bucle L2: Orig 4:14–4:18 (×13)"
+      },
+      {
+        "segment_id": 41,
+        "vap_start_sec": 255.79,
+        "vap_end_sec": 268.98,
+        "orig_start_sec": 249.48,
+        "orig_end_sec": 261.36,
+        "local_tempo_ratio": 1.087,
+        "confidence": 0.966,
+        "is_loop_instance": true,
+        "loop_group_id": "L2",
+        "label": "Bucle L2: Orig 4:14–4:18 (×13)"
+      }
+    ],
+    "abrupt_cuts": [
+      {
+        "vap_time_sec": 5.02,
+        "orig_jump_from_sec": 31.3,
+        "orig_jump_to_sec": 249.1,
+        "jump_delta_sec": 217.8,
+        "deviation_type": "skip_forward"
+      },
+      {
+        "vap_time_sec": 10.03,
+        "orig_jump_from_sec": 259.88,
+        "orig_jump_to_sec": 24.06,
+        "jump_delta_sec": -235.82,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 15.05,
+        "orig_jump_from_sec": 35.57,
+        "orig_jump_to_sec": 21.36,
+        "jump_delta_sec": -14.21,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 20.06,
+        "orig_jump_from_sec": 31.21,
+        "orig_jump_to_sec": 248.64,
+        "jump_delta_sec": 217.43,
+        "deviation_type": "skip_forward"
+      },
+      {
+        "vap_time_sec": 25.08,
+        "orig_jump_from_sec": 258.02,
+        "orig_jump_to_sec": 22.94,
+        "jump_delta_sec": -235.08,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 30.09,
+        "orig_jump_from_sec": 33.81,
+        "orig_jump_to_sec": 249.85,
+        "jump_delta_sec": 216.04,
+        "deviation_type": "skip_forward"
+      },
+      {
+        "vap_time_sec": 35.11,
+        "orig_jump_from_sec": 260.25,
+        "orig_jump_to_sec": 25.26,
+        "jump_delta_sec": -234.99,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 40.12,
+        "orig_jump_from_sec": 36.32,
+        "orig_jump_to_sec": 261.64,
+        "jump_delta_sec": 225.32,
+        "deviation_type": "skip_forward"
+      },
+      {
+        "vap_time_sec": 45.14,
+        "orig_jump_from_sec": 271.39,
+        "orig_jump_to_sec": 249.1,
+        "jump_delta_sec": -22.29,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 50.16,
+        "orig_jump_from_sec": 260.06,
+        "orig_jump_to_sec": 263.96,
+        "jump_delta_sec": 3.9,
+        "deviation_type": "skip_forward"
+      },
+      {
+        "vap_time_sec": 55.17,
+        "orig_jump_from_sec": 275.76,
+        "orig_jump_to_sec": 251.52,
+        "jump_delta_sec": -24.24,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 60.19,
+        "orig_jump_from_sec": 261.83,
+        "orig_jump_to_sec": 84.33,
+        "jump_delta_sec": -177.5,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 65.2,
+        "orig_jump_from_sec": 93.07,
+        "orig_jump_to_sec": 263.04,
+        "jump_delta_sec": 169.97,
+        "deviation_type": "skip_forward"
+      },
+      {
+        "vap_time_sec": 70.22,
+        "orig_jump_from_sec": 273.81,
+        "orig_jump_to_sec": 261.09,
+        "jump_delta_sec": -12.72,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 80.25,
+        "orig_jump_from_sec": 276.69,
+        "orig_jump_to_sec": 263.31,
+        "jump_delta_sec": -13.38,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 90.28,
+        "orig_jump_from_sec": 279.94,
+        "orig_jump_to_sec": 108.86,
+        "jump_delta_sec": -171.08,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 95.29,
+        "orig_jump_from_sec": 120.28,
+        "orig_jump_to_sec": 260.71,
+        "jump_delta_sec": 140.43,
+        "deviation_type": "skip_forward"
+      },
+      {
+        "vap_time_sec": 105.33,
+        "orig_jump_from_sec": 276.87,
+        "orig_jump_to_sec": 263.22,
+        "jump_delta_sec": -13.65,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 115.36,
+        "orig_jump_from_sec": 279.66,
+        "orig_jump_to_sec": 266.1,
+        "jump_delta_sec": -13.56,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 120.37,
+        "orig_jump_from_sec": 270.84,
+        "orig_jump_to_sec": 149.07,
+        "jump_delta_sec": -121.77,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 140.43,
+        "orig_jump_from_sec": 172.85,
+        "orig_jump_to_sec": 213.62,
+        "jump_delta_sec": 40.77,
+        "deviation_type": "skip_forward"
+      },
+      {
+        "vap_time_sec": 145.45,
+        "orig_jump_from_sec": 224.21,
+        "orig_jump_to_sec": 256.35,
+        "jump_delta_sec": 32.14,
+        "deviation_type": "skip_forward"
+      },
+      {
+        "vap_time_sec": 150.47,
+        "orig_jump_from_sec": 267.31,
+        "orig_jump_to_sec": 23.68,
+        "jump_delta_sec": -243.63,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 155.48,
+        "orig_jump_from_sec": 31.21,
+        "orig_jump_to_sec": 249.2,
+        "jump_delta_sec": 217.99,
+        "deviation_type": "skip_forward"
+      },
+      {
+        "vap_time_sec": 165.51,
+        "orig_jump_from_sec": 266.38,
+        "orig_jump_to_sec": 108.02,
+        "jump_delta_sec": -158.36,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 170.53,
+        "orig_jump_from_sec": 115.73,
+        "orig_jump_to_sec": 260.25,
+        "jump_delta_sec": 144.52,
+        "deviation_type": "skip_forward"
+      },
+      {
+        "vap_time_sec": 175.54,
+        "orig_jump_from_sec": 269.07,
+        "orig_jump_to_sec": 254.12,
+        "jump_delta_sec": -14.95,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 185.57,
+        "orig_jump_from_sec": 270.37,
+        "orig_jump_to_sec": 25.91,
+        "jump_delta_sec": -244.46,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 190.59,
+        "orig_jump_from_sec": 36.32,
+        "orig_jump_to_sec": 263.31,
+        "jump_delta_sec": 226.99,
+        "deviation_type": "skip_forward"
+      },
+      {
+        "vap_time_sec": 195.6,
+        "orig_jump_from_sec": 270.84,
+        "orig_jump_to_sec": 238.14,
+        "jump_delta_sec": -32.7,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 200.62,
+        "orig_jump_from_sec": 243.44,
+        "orig_jump_to_sec": 270.09,
+        "jump_delta_sec": 26.65,
+        "deviation_type": "skip_forward"
+      },
+      {
+        "vap_time_sec": 205.64,
+        "orig_jump_from_sec": 278.45,
+        "orig_jump_to_sec": 23.5,
+        "jump_delta_sec": -254.95,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 210.65,
+        "orig_jump_from_sec": 33.81,
+        "orig_jump_to_sec": 251.15,
+        "jump_delta_sec": 217.34,
+        "deviation_type": "skip_forward"
+      },
+      {
+        "vap_time_sec": 220.68,
+        "orig_jump_from_sec": 267.49,
+        "orig_jump_to_sec": 254.12,
+        "jump_delta_sec": -13.37,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 225.7,
+        "orig_jump_from_sec": 264.34,
+        "orig_jump_to_sec": 249.57,
+        "jump_delta_sec": -14.77,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 230.71,
+        "orig_jump_from_sec": 260.25,
+        "orig_jump_to_sec": 25.26,
+        "jump_delta_sec": -234.99,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 235.73,
+        "orig_jump_from_sec": 36.13,
+        "orig_jump_to_sec": 251.98,
+        "jump_delta_sec": 215.85,
+        "deviation_type": "skip_forward"
+      },
+      {
+        "vap_time_sec": 240.74,
+        "orig_jump_from_sec": 261.92,
+        "orig_jump_to_sec": 249.2,
+        "jump_delta_sec": -12.72,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 250.78,
+        "orig_jump_from_sec": 264.34,
+        "orig_jump_to_sec": 251.52,
+        "jump_delta_sec": -12.82,
+        "deviation_type": "loop_back"
+      },
+      {
+        "vap_time_sec": 255.79,
+        "orig_jump_from_sec": 261.74,
+        "orig_jump_to_sec": 249.48,
+        "jump_delta_sec": -12.26,
+        "deviation_type": "loop_back"
+      }
+    ]
+  },
+  "meyerian_syntax": {
+    "onset_density_orig_per_sec": 4.08,
+    "onset_density_vap_per_sec": 3.92,
+    "loop_coverage_ratio": 0.907,
+    "detected_loops": [
+      {
+        "loop_group_id": "L1",
+        "orig_start_sec": 25.91,
+        "orig_end_sec": 31.21,
+        "repetitions": 9,
+        "duration_sec_total": 85.26,
+        "description": "Orig 0:26–0:31 (×9)"
+      },
+      {
+        "loop_group_id": "L2",
+        "orig_start_sec": 254.12,
+        "orig_end_sec": 258.02,
+        "repetitions": 13,
+        "duration_sec_total": 123.53,
+        "description": "Orig 4:14–4:18 (×13)"
+      },
+      {
+        "loop_group_id": "L3",
+        "orig_start_sec": 262.34,
+        "orig_end_sec": 272.6,
+        "repetitions": 12,
+        "duration_sec_total": 120.38,
+        "description": "Orig 4:22–4:33 (×12)"
+      },
+      {
+        "loop_group_id": "L4",
+        "orig_start_sec": 108.86,
+        "orig_end_sec": 115.73,
+        "repetitions": 2,
+        "duration_sec_total": 20.06,
+        "description": "Orig 1:49–1:56 (×2)"
+      }
+    ],
+    "abrupt_cuts_count": 40,
+    "loop_back_cuts_count": 25,
+    "skip_forward_cuts_count": 15,
+    "harmonic_stasis_index": 0.831,
+    "harmony": {
+      "harmonic_change_rate_orig_per_min": 3.31,
+      "harmonic_change_rate_vap_per_min": 1.12,
+      "top_chords_orig": [
+        "Am7",
+        "Gm7",
+        "Emaj7",
+        "C#m7",
+        "Dmaj7"
+      ],
+      "top_chords_vap": [
+        "Bm7",
+        "B7",
+        "Em7"
+      ],
+      "precadential_cuts_count": 24,
+      "chords_orig": [
+        {
+          "start_sec": 0.0,
+          "end_sec": 10.73,
+          "chord": "C#m7"
+        },
+        {
+          "start_sec": 10.73,
+          "end_sec": 17.37,
+          "chord": "D#maj7"
+        },
+        {
+          "start_sec": 17.37,
+          "end_sec": 21.46,
+          "chord": "Dm7"
+        },
+        {
+          "start_sec": 21.46,
+          "end_sec": 57.21,
+          "chord": "Am7"
+        },
+        {
+          "start_sec": 57.21,
+          "end_sec": 71.01,
+          "chord": "Gm7"
+        },
+        {
+          "start_sec": 71.01,
+          "end_sec": 94.51,
+          "chord": "Am7"
+        },
+        {
+          "start_sec": 94.51,
+          "end_sec": 118.0,
+          "chord": "Gm7"
+        },
+        {
+          "start_sec": 118.0,
+          "end_sec": 146.1,
+          "chord": "Am7"
+        },
+        {
+          "start_sec": 146.1,
+          "end_sec": 150.7,
+          "chord": "Dmaj7"
+        },
+        {
+          "start_sec": 150.7,
+          "end_sec": 172.15,
+          "chord": "Gm7"
+        },
+        {
+          "start_sec": 172.15,
+          "end_sec": 198.21,
+          "chord": "Am7"
+        },
+        {
+          "start_sec": 198.21,
+          "end_sec": 200.76,
+          "chord": "A#maj7"
+        },
+        {
+          "start_sec": 200.76,
+          "end_sec": 205.36,
+          "chord": "Dmaj7"
+        },
+        {
+          "start_sec": 205.36,
+          "end_sec": 221.7,
+          "chord": "Am7"
+        },
+        {
+          "start_sec": 221.7,
+          "end_sec": 236.01,
+          "chord": "Gm7"
+        },
+        {
+          "start_sec": 236.01,
+          "end_sec": 296.29,
+          "chord": "Am7"
+        },
+        {
+          "start_sec": 296.29,
+          "end_sec": 308.55,
+          "chord": "Emaj7"
+        }
+      ],
+      "chords_vap": [
+        {
+          "start_sec": 0.0,
+          "end_sec": 118.0,
+          "chord": "Bm7"
+        },
+        {
+          "start_sec": 118.0,
+          "end_sec": 142.52,
+          "chord": "Em7"
+        },
+        {
+          "start_sec": 142.52,
+          "end_sec": 196.16,
+          "chord": "Bm7"
+        },
+        {
+          "start_sec": 196.16,
+          "end_sec": 204.34,
+          "chord": "Em7"
+        },
+        {
+          "start_sec": 204.34,
+          "end_sec": 268.7,
+          "chord": "B7"
+        }
+      ]
+    },
+    "vocal_semantics": {
+      "vocal_presence_orig": 0.532,
+      "vocal_presence_vap": 0.531,
+      "f0_median_orig_hz": 331.0,
+      "f0_median_vap_hz": 369.9,
+      "vocal_pitch_shift_semitones": 1.92,
+      "vocal_centroid_orig_hz": 2489.5,
+      "vocal_centroid_vap_hz": 2761.4,
+      "vocal_darkening_ratio": -0.109,
+      "vocal_mid_phrase_cuts_count": 25,
+      "vocal_depersonalization_index": 0.2
+    }
+  },
+  "remediation_timbre_fx": {
+    "spectral_centroid_orig_hz": 3110.5,
+    "spectral_centroid_vap_hz": 3712.8,
+    "brightness_loss_ratio": -0.194,
+    "spectral_rolloff85_orig_hz": 6241.9,
+    "spectral_rolloff85_vap_hz": 7719.2,
+    "high_freq_energy_delta_db": 2.51,
+    "loudness_lufs_orig": -12.53,
+    "loudness_lufs_vap": -13.72,
+    "crest_factor_orig_db": 13.78,
+    "crest_factor_vap_db": 15.11,
+    "crest_factor_delta_db": 1.33,
+    "spatial_reverb": {
+      "estimated_rt60_orig_sec": 0.46,
+      "estimated_rt60_vap_sec": 1.17,
+      "added_reverb_delta_sec": 0.71,
+      "stereo_width_orig": 0.204,
+      "stereo_width_vap": 0.253,
+      "stereo_width_delta": 0.049
+    }
+  },
+  "affective_space": {
+    "orig_valence": 0.58,
+    "orig_arousal": 0.55,
+    "vap_valence": 0.872,
+    "vap_arousal": 0.95,
+    "regime_label": "Future Funk / Celebración Retro (Euforia amplificada)"
+  },
+  "summary_indices": {
+    "harmonic_stasis_score": 0.831,
+    "rhythmic_dissolution_score": 0.015,
+    "vocal_depersonalization_score": 0.2,
+    "medium_degradation_score": 0.118,
+    "overall_expectation_frustration_index": 0.291
+  }
+}
